@@ -6,7 +6,7 @@ const field=(key,label)=>cfg[key]?.trim()?esc(cfg[key]):'<mark>[ต้องเ�
 export function render(file,html){
  if(file==='members.js')return html.replaceAll('{{brand}}',()=>JSON.stringify(cfg.brand).slice(1,-1).replaceAll("'","\\u0027").replaceAll('`','\\u0060').replaceAll('$','\\u0024'))
  if(!file.endsWith('.html'))return html
- html=catalogue(html)
+ html=catalogue(html).replace('</title>', '</title><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128">')
  cfg.site=process.env.SITE_URL
  const line=/^https:\/\/((lin.ee)|(line.me))\//.test(cfg.line)?'<a href="'+esc(cfg.line)+'">LINE OA</a>':'LINE OA '+field('line','LINE OA')
  const contact='อีเมล '+field('email','อีเมล')+' · '+line
