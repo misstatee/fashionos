@@ -1,0 +1,17 @@
+# Local credentials and environment settings
+.env
+.env.*
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+.vercel/
+.supabase/
+supabase/.temp/
+# Generated files and dependencies
+dist/
+node_modules/
+*.log
+.DS_Store

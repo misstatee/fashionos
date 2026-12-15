@@ -1,0 +1,37 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>สมาชิก | {{brand}}</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:970px;padding:20px;background:#f6f5ef;color:#143d35;font:16px/1.65 system-ui}nav{display:flex;align-items:center;justify-content:space-between}a{color:#076355}section,details,article{background:white;border:1px solid #dfebe5;border-radius:18px;padding:20px;margin:14px 0}h1{font-size:clamp(25px,5vw,40px);margin-bottom:0}h2{margin-top:0}input,textarea,select,button{font:inherit;border:1px solid #b4cdc5;padding:10px;border-radius:10px;width:100%;margin:4px 0 10px}button{background:#086657;color:white;width:auto;padding:10px 18px;cursor:pointer}button:hover{background:#124236}input[type=checkbox]{width:auto}summary{font-weight:700;cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}#msg{position:sticky;top:6px;background:#ffe7cd;color:#613209;border-radius:10px;padding:10px;z-index:1}#msg:empty{display:none}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}article{margin:0;background:#eff7f3;overflow-wrap:anywhere}small{color:#52675d}label{display:block}textarea{min-height:110px}
+</style>
+<nav><a href="/"><img src="/fillshion-logo.svg" width="128" style="display:block" alt="{{brand}}"></a><a href="/directory.html">ค้นหาผู้ผลิต</a></nav>
+<h1>ค้นหาช่างและโรงงาน</h1><p>เลือกจากความถนัดและพื้นที่ ข้อมูลติดต่อเปิดให้เฉพาะคู่ที่ได้รับสิทธิ์</p>
+<div role="status" id="msg"></div>
+<style>
+[hidden]{display:none!important}#auth{max-width:580px;margin:18px auto;padding:clamp(16px,4vw,34px);box-shadow:0 9px 35px #184c3410}#auth summary{font-size:23px}#auth button{width:100%}#auth .plain{background:#e8f3eb;color:#105345;border:0}#tabs{display:flex;gap:8px;margin:18px 0}#tabs button{padding:9px 4px}#auth label{font-weight:500}#auth input,#auth select{font-weight:400}#dash a{display:block;padding:12px;margin-bottom:9px;border-radius:10px;background:#f5f6ed;text-decoration:none}#identity,#msg{overflow-wrap:anywhere}#msg{max-width:620px;margin:auto}#auth small{display:block;margin:10px 0}
+</style>
+<details id="auth" open><summary id="titleAuth">เข้าสู่ระบบสมาชิก</summary>
+<div id="guest">
+<div id="tabs"><button type="button" data-mode="auth">เข้าสู่ระบบ</button><button type="button" data-mode="signup">สมัครสมาชิก</button></div>
+<form id="login">
+<label id="emailRow">อีเมล<input id="email" type="email" required autocomplete="email" placeholder="name@example.com"></label>
+<label id="pwRow">รหัสผ่าน<input id="pass" type="password" required autocomplete="current-password"></label>
+<label id="againRow" hidden>ยืนยันรหัสผ่าน<input id="again" type="password" autocomplete="new-password" placeholder="อย่างน้อย 8 ตัวอักษร"></label>
+<label id="roleRow" hidden>ต้องการใช้งานแบบไหน<select id="role"><option value="">เลือกบทบาท</option><option value="brand">เจ้าของแบรนด์</option><option value="supplier">ผู้ผลิต</option><option value="both">ทั้งสองบทบาท</option></select></label>
+<div id="policyRow" hidden><label><input type="checkbox" id="policyCheck" style="width:auto"> ฉันรับทราบนโยบายความเป็นส่วนตัว</label><a href="/privacy.html" target="_blank" rel="noopener">นโยบายความเป็นส่วนตัว</a></div><small id="help"></small><button id="submitAuth">เข้าสู่ระบบ</button></form>
+<button id="google" class="plain" hidden>ดำเนินการต่อด้วย Google</button>
+<button class="plain" data-mode="forgot">ลืมรหัสผ่าน</button>
+<button class="plain" data-mode="resend">ส่งอีเมลยืนยันอีกครั้ง</button></div>
+<div id="dash" hidden><p id="identity"></p>
+<form id="preferences"><label>บทบาทของฉัน<select id="chosen" required></select></label><button>บันทึกบทบาท</button></form>
+<div id="brandTools"><a href="/brand.html">พื้นที่เจ้าของแบรนด์ →</a><a href="/brand-cost.html">คำนวณต้นทุนและวางแผนผลิต →</a></div>
+<div id="supplierTools"><a href="/supplier.html">พื้นที่ผู้ผลิต →</a><a href="/apply.html">ส่งใบสมัครให้ทีมงานตรวจ →</a><a href="#privacy">ความยินยอมและการรับงาน →</a></div>
+<a href="#orders">โจทย์งานและข้อมูลติดต่อ →</a><button class="plain" id="logout">ออกจากระบบ</button></div>
+</details>
+
+<section><input id="filter" placeholder="ค้นหาจังหวัด สินค้า หรือบริการ"><div id="cards"></div></section>
+<details id="orders"><summary>โจทย์งานและข้อมูลติดต่อ</summary><label>รหัสผู้ผลิตที่เลือก<input id="pair" readonly></label><button data-op="details">ดูรายละเอียดตามสิทธิ์</button> <button data-op="direct">ใช้สิทธิ์ปลดล็อก 1 ครั้ง</button>
+<textarea id="brief" placeholder="ชื่อแบรนด์ ประเภทงาน จำนวนและเวลา ห้ามใส่ข้อมูลติดต่อ"></textarea><input id="contact" placeholder="ช่องทางติดต่อหลังตอบรับ"><input id="pack" placeholder="รายละเอียดแบบหลังตอบรับ"><button data-op="send">ส่งโจทย์</button> <button data-op="jobs">ดูโจทย์ของฉัน</button><div id="jobs"></div><pre id="info"></pre></details>
+<div id="team"></div><details id="privacy"><summary>ความยินยอมและการรับงาน</summary><a href="/privacy.html" target="_blank" rel="noopener">นโยบายความเป็นส่วนตัว</a><p>ค่าเริ่มต้นใช้บัญชีของคุณ</p>
+<select id="purpose"><option value="publish_profile">เผยแพร่ข้อมูลธุรกิจ</option><option value="share_contact">เปิดช่องทางติดต่อเมื่อปลดล็อก</option><option value="share_address">เปิดตำบลเมื่อปลดล็อก</option><option value="featured">แนะนำในหน้าแรก</option><option value="claim_profile">ยืนยันเจ้าของ</option><option value="testimonial">ใช้เป็นกรณีศึกษา</option></select>
+<input id="channel" value="เว็บไซต์" aria-label="ช่องทาง"><textarea id="proof" placeholder="ข้อความยืนยันหรือหลักฐานจาก LINE พร้อมวันที่"></textarea>
+<button data-op="consent">ให้ความยินยอม</button> <button data-op="withdraw">ถอนความยินยอม</button> <button data-op="hide">ซ่อนโปรไฟล์</button> <button data-op="pause">พักรับงาน</button> <button data-op="resume">เปิดรับงาน</button></details>
+<script>const base='__SUPABASE_URL__',key='__PUBLIC_KEY__'</script><script src="auth-sdk.js"></script><script src="members.js"></script></html>
