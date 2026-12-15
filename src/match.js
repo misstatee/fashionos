@@ -1,7 +1,7 @@
 (() => {
  const {ALL, el, btn, date, when, num, day, dl, rpc, explain, files, log, say, poll} = JobUI
  const app = document.getElementById('app'), KEY = 'fillshion-jobs'
- let token = '', v = null, skip = 0, mode = '', stop = () => {}, status
+ let token = '', left = [], v = null, skip = 0, mode = '', stop = () => {}, status
  const call = (op, p = {}) => rpc('fillshion_job_v1', {token, op, p})
  const saved = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]').filter(x => /^[0-9a-f]{64}$/.test(x.token)) } catch { return [] } }
  const keep = x => { try { localStorage.setItem(KEY, JSON.stringify([x, ...saved().filter(y => y.token !== x.token)].slice(0, 20))) } catch {} }
@@ -29,20 +29,17 @@
   i.onchange = () => { const all = [...i.files], ok = all.filter(f => ['application/pdf', 'image/jpeg', 'image/png'].includes(f.type) && f.size <= 3145728 && f.size >= 64); list = ok.slice(0, max); s.textContent = (list.length ? 'เลือกแล้ว: ' + list.map(f => f.name).join(', ') : 'ยังไม่ได้เลือกไฟล์') + (list.length < all.length ? ' · มีไฟล์ที่ใช้ไม่ได้ ตรวจชนิดและขนาดไฟล์' : '') }
   return async () => { for (const f of list) v = await call('attach', {name: f.name.slice(0, 120), mime: f.type, data: await b64(f)}) }
  }
+ const attach = async list => { while (list.length) { const f = list[0]; v = await call('attach', {name: f.name.slice(0, 120), mime: f.type, data: await b64(f)}); list.shift() } }
  const S = {
   start() {
-   step(0); page('split'); const a = el(app, 'section', null, 'drop'); a.append(document.getElementById('art').content.cloneNode(true)); const upload = picker(a, 3); el(a, 'p', 'เห็นเฉพาะช่างที่คุณเลือกและทีมงาน ช่างรายอื่นไม่เห็นไฟล์นี้')
-   const f = el(app, 'form', null, 'stack'); f.style.flex = '1 1 440px'; const h = el(f, 'h1', 'ส่งแบบครั้งเดียว'); h.append(document.createElement('br'), 'เลือกช่างที่ทำงานนี้ได้')
-   const old = saved(); if (old.length) { const n = el(f, 'div', null, 'note'); el(n, 'b', 'งานที่ส่งไว้ในเครื่องนี้'); for (const x of old.slice(0, 5)) { const r = el(n, 'div'), k = el(r, 'a', x.label); k.href = '#' + x.token } }
-   const read = fields(f, {area: ALL}), c = el(f, 'div', null, 'fields')
-   const tel = el(el(c, 'label', 'เบอร์โทรศัพท์'), 'input'), line = el(el(c, 'label', 'LINE ID'), 'input'); Object.assign(tel, {type: 'tel', id: 'f-phone', autocomplete: 'tel', required: true, minLength: 8, maxLength: 24, pattern: '[+0-9 \\(\\)\\-]{8,24}'}); Object.assign(line, {id: 'f-line', required: true, maxLength: 50, autocapitalize: 'off', spellcheck: false})
-   el(f, 'small', 'เบอร์และ LINE ให้ทีมงานติดต่อกลับเท่านั้น ช่างไม่เห็น'); const k = el(f, 'label', null, 'check'), box = el(k, 'input'), t = el(k, 'span', 'ยินยอมให้ใช้ข้อมูลและไฟล์นี้เพื่อจับคู่ช่าง และส่งให้ช่างที่ฉันเลือก ตาม'); box.type = 'checkbox'; box.required = true; const pv = el(t, 'a', 'นโยบายความเป็นส่วนตัว'); pv.href = '/privacy.html'; pv.target = '_blank'
-   const b = el(el(f, 'div', null, 'row'), 'button', 'หาช่างให้งานนี้'); note(f)
-   f.onsubmit = async e => { e.preventDefault(); if (b.disabled) return; b.disabled = true; status.textContent = 'กำลังส่ง…'
-    try { const d = read(); if (!token) { token = await rpc('fillshion_job_create_v1', {p: {...d, phone: tel.value.trim(), line_id: line.value.trim(), confirm: true}}); keep({token, label: d.category + ' ' + num(d.quantity) + ' ตัว ส่ง ' + date(day(0))}) }
-     let bad = false; try { await upload() } catch { bad = true }
-     v = await call('view'); history.replaceState(null, '', '#' + token); draw(); if (bad) status.textContent = 'ส่งงานแล้ว แต่แนบบางไฟล์ไม่สำเร็จ กด “แก้รายละเอียดงาน” เพื่อแนบใหม่ก่อนเลือกช่าง'; scrollTo(0, 0)
-    } catch (x) { b.disabled = false; status.textContent = explain(x) } }
+   step(0); page('pack'); const t = document.getElementById('options').content, old = saved()
+   Pack.form(app, {categories: [...t.querySelectorAll('[data-k=category] option')].map(o => o.value), areas: t.querySelector('[data-k=area]').cloneNode(true),
+    head: p => { if (!old.length) return; const n = el(p, 'div', null, 'note'); el(n, 'b', 'งานที่ส่งไว้ในเครื่องนี้'); for (const x of old.slice(0, 5)) el(el(n, 'div'), 'a', x.label).href = '#' + x.token },
+    submit: async (d, contact, files) => {
+     if (!token) { token = await rpc('fillshion_job_create_v1', {p: {...d, ...contact, confirm: true}}); keep({token, label: d.category + ' ' + num(d.quantity) + ' ตัว ส่ง ' + date(day(0))}) }
+     left = files; try { await attach(left) } catch {}
+     v = await call('view'); history.replaceState(null, '', '#' + token); draw(); scrollTo(0, 0)
+    }})
   },
   edit() {
    step(0); page('stack narrow', 'แก้รายละเอียดงาน'); files(app, v.files, call, {set textContent(x) { status.textContent = x }})
@@ -55,7 +52,8 @@
    if (v.state === 'declined') el(app, 'p', n ? 'รายละเอียดและไฟล์ยังอยู่ครบ เลือกรายอื่นต่อได้เลย' : 'รายละเอียดและไฟล์ยังอยู่ครบ ให้ระบบจัดหาช่าง หรือปรับเงื่อนไขได้')
    else if (v.state === 'notfound') el(app, 'p', 'ทีมงานลองติดต่อช่างนอกรายชื่อแล้ว ยังไม่พบรายที่รับงานนี้ได้ ลองปรับเงื่อนไขหรือเลือกจากช่างที่มี')
    else if (!n) el(app, 'p', 'ให้ทีมงานช่วยจัดหาได้ หรือลองปรับจำนวน งบ และวันส่ง')
-   summary(app)
+   if (left.length) { const w = el(app, 'div', null, 'band row between'); el(w, 'p', 'ยังแนบไม่สำเร็จ: ' + left.map(f => f.name).join(', ') + ' ช่างจะยังไม่เห็นไฟล์นี้'); btn(w, 'แนบอีกครั้ง', async b => { b.disabled = true; try { await attach(left) } catch {} draw(); if (left.length) status.textContent = 'ยังแนบไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง' }) }
+   summary(app); if (v.files.length) files(app, v.files, call, {set textContent(x) { status.textContent = x }})
    if (n) { const g = el(app, 'div', null, 'makers'); for (const m of v.makers) card(g, m) }
    const r = el(app, 'section', null, 'band row between'), t = el(r, 'div'); el(t, 'h2', 'ช่างสำรอง ระบบจัดหาให้'); el(t, 'p', 'ทีมงานจะหาช่างเพิ่มตามเงื่อนไขนี้ ใช้เวลา 2–3 วัน และยังไม่รับประกันว่าจะหาได้'); btn(r, 'ให้ระบบจัดหา', b => act(b, 'source'), n ? 'alt' : '')
    const x = el(app, 'div', null, 'row'); if (n) el(x, 'span', 'ยังไม่ใช่ช่างที่ต้องการ'); btn(x, 'เลือกใหม่', () => { mode = 'again'; draw(); scrollTo(0, 0) }, 'alt'); note(app)
@@ -90,7 +88,7 @@
  function watch() { stop = poll(async () => { const s = v.state; const n = await call('view', {skip}); if (n.state !== s) { v = n; draw() } }) }
  function draw() { if (mode) return S[mode](); ({choose: S.choose, declined: S.choose, notfound: S.choose, wait: S.wait, source: S.source, found: S.found, chat: S.chat, agreed: S.chat})[v.state]() }
  async function open() {
-  stop(); token = location.hash.slice(1); skip = 0; mode = ''; v = null
+  stop(); token = location.hash.slice(1); left = []; skip = 0; mode = ''; v = null
   if (!token) return S.start()
   page('stack narrow'); el(app, 'p', 'กำลังเปิดงาน…')
   try { v = await call('view'); keep({token, label: saved().find(x => x.token === token)?.label || v.details.category + ' ' + num(v.details.quantity) + ' ตัว'}); draw() }
