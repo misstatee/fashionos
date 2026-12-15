@@ -1,9 +1,11 @@
 import {render} from "./render.mjs"
-import {mkdirSync,readFileSync,readdirSync,writeFileSync} from 'node:fs'
+import {mkdirSync,rmSync,readFileSync,readdirSync,writeFileSync} from 'node:fs'
 if(!process.env.SITE_URL && process.env.VERCEL_URL)process.env.SITE_URL='https://'+process.env.VERCEL_URL
 const {SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SITE_URL}=process.env
 if(!/^https:\/\/[a-z0-9.-]+$/i.test(SUPABASE_URL)||!/^https?:\/\/[a-z0-9.-]+(:\d+)?$/i.test(SITE_URL)||!/^sb_publishable_[\w-]+$/.test(SUPABASE_PUBLISHABLE_KEY)) throw Error('Set SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY and SITE_URL without trailing slashes. Use only a publishable key.')
 mkdirSync('dist',{recursive:true})
+// Staff pages are now rendered exclusively by the protected server function.
+rmSync('dist/staff.html',{force:true})
 const assets = readdirSync('src')
 function clips(html) {
  return html.replace(/<!--clip:(spread|cut|stitch|finished)-->/g, (_,name) => {
