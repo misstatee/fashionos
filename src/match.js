@@ -72,8 +72,17 @@
   source() { step(1); page('stack narrow', 'ระบบกำลังจัดหาช่างให้'); const d = el(app, 'div', null, 'band'); el(d, 'div', 'แจ้งผลภายใน'); el(d, 'div', date(v.source_until), 'big'); el(app, 'p', 'ทีมงานกำลังติดต่อช่างนอกรายชื่อ ถ้าหาไม่ได้เราจะบอก ระหว่างรอ คุณเปลี่ยนใจไปเลือกช่างอื่นได้ตลอด'); summary(app); link(app); const r = el(app, 'div', null, 'row'); btn(r, 'ไม่รอแล้ว เลือกใหม่', b => act(b, 'cancel'), 'alt'); note(app); watch() },
   found() { step(1); page('stack', 'ระบบหาช่างให้ได้แล้ว'); summary(app); const g = el(app, 'div', null, 'makers'); card(g, v.offer, true); const r = el(app, 'div', null, 'row'); btn(r, 'ไม่เลือก ดูช่างอื่น', b => act(b, 'cancel'), 'alt'); note(app) },
   chat() {
-   step(3); const done = v.state === 'agreed'; page('split'); const c = el(app, 'section', null, 'chat'); el(c, 'h1', 'คุยกับช่าง F-' + v.offer.no); const box = el(c, 'div', null, 'log'); box.tabIndex = 0; box.setAttribute('role', 'log'); box.setAttribute('aria-label', 'ข้อความ')
-   const paint = () => log(box, v.log, 'brand', v.details.quantity, (q, m) => { const r = el(q, 'div', null, 'row'); btn(r, 'ตกลงราคานี้', b => act(b, 'agree', {id: m.id})); btn(r, 'ขอปรับราคา', b => act(b, 'revise', {id: m.id}), 'alt') })
+   step(3); const done = v.state === 'agreed'; page('split'); const c = el(app, 'section', null, 'chat'); el(c, 'h1', 'คุยกับช่าง F-' + v.offer.no); const summary = el(c, 'div', null, 'deals'); const box = el(c, 'div', null, 'log'); box.tabIndex = 0; box.setAttribute('role', 'log'); box.setAttribute('aria-label', 'ข้อความ')
+   const paint = () => {
+    const terms = JobUI.terms(v.log)
+    JobUI.summary(summary, terms, v.details.quantity)
+    log(box, v.log, 'brand', v.details.quantity, (q, m) => {
+     const r = el(q, 'div', null, 'row')
+     if (terms.approved) el(q, 'small', 'ข้อตกลงเดิมยังมีผลจนกว่าคุณจะอนุมัติข้อเสนอนี้')
+     btn(r, terms.approved ? 'อนุมัติราคาและวันส่งใหม่' : 'ตกลงราคานี้', b => act(b, 'agree', {id:m.id}))
+     btn(r, terms.approved ? 'ขอปรับอีกครั้ง' : 'ขอปรับราคา', b => act(b, 'revise', {id:m.id}), 'alt')
+    })
+   }
    say(c, async body => { v = await call('say', {body}); paint() }, {set textContent(x) { status.textContent = x }}); note(c)
    const a = el(app, 'aside', null, 'side'); el(a, 'h2', 'งานนี้'); dl(a, [['สินค้า', v.details.category], ['จำนวน', num(v.details.quantity) + ' ตัว'], ['ไซส์', v.details.sizes], ['ผ้า', v.details.fabric], ['ต้องได้ของ', date(v.details.delivery)], ['เพิ่มเติม', v.details.notes]]); files(a, v.files, call, status); el(a, 'p', done ? 'ตกลงราคาแล้ว ให้ช่างทำตัวอย่างและรอคุณอนุมัติก่อนเย็บทั้งล็อต' : 'หลังตกลงราคา ช่างจะทำตัวอย่างให้คุณอนุมัติก่อนเย็บทั้งล็อต'); link(a); paint()
    stop = poll(async () => { const s = v.state; v = await call('view'); v.state === s ? paint() : draw() })

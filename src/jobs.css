@@ -27,3 +27,22 @@ main label.chip{position:relative;display:inline-flex;gap:0}main .chip input{pos
 .add{display:flex;gap:10px;max-width:260px}.add label{flex:1;min-width:0}.qty{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}.scroll{overflow-x:auto}.scroll table{border-collapse:collapse}.scroll th{text-align:left;font-weight:500;padding:6px 10px 6px 0;white-space:nowrap}.scroll thead th{font-weight:600}.scroll td{padding:4px 8px 4px 0}main .scroll input{width:76px;min-height:44px;padding:6px 10px}
 main label.dropzone{position:relative;align-items:center;justify-content:center;text-align:center;gap:6px;min-height:170px;padding:24px;border:2px dashed #8fb0a5;border-radius:20px;background:var(--c);cursor:pointer}.dropzone b{font-size:18px;font-weight:600}.dropzone span{font-weight:400;color:var(--t);font-size:15px}.dropzone input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}.dropzone.over,.dropzone:focus-within{border-color:var(--g);background:var(--w)}main button.wide{width:100%;min-height:56px;font-size:18px}.bad{color:#8f2f1b}
 @media(max-width:860px){.pack{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "form" "sheet";grid-template-rows:none}.pack-sheet{position:static}.pages{max-height:none}}@media(max-width:560px){.q{grid-template-columns:minmax(0,1fr)}.q-name{display:flex;gap:10px;align-items:baseline}}
+
+/* Agreed terms and outstanding changes are separate, including on narrow screens. */
+.deals{display:grid;gap:10px;min-width:0}
+.deal{padding:16px 18px;background:#e8f5ed;border-radius:16px;color:#07543f}
+.deal>b{font-size:15px;font-weight:500;display:flex;align-items:center;gap:8px}
+.deal>b:before{content:"✓";display:grid;place-items:center;background:#10754c;color:white;border-radius:50%;width:20px;height:20px;font-size:13px}
+.deal.pending{background:#fff3df;color:#7c4913}
+.pending>b:before{content:"…";background:#93560d}
+.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,116px),1fr));gap:10px;margin-top:12px}
+.figures small,.figures strong{display:block}
+.figures strong{font-size:17px;line-height:1.5;overflow-wrap:anywhere;font-weight:600}
+.quote-editor{background:#f8f3e9;border-radius:18px;padding:16px 20px}
+.quote-editor summary{font-size:18px;font-weight:500;cursor:pointer;color:#07543f}
+.quote-editor form{padding-top:12px;gap:14px}
+.quote-editor .fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.quote-editor input,.quote-editor label{min-width:0}
+.quote-editor input[type=date]{appearance:none}
+.quote-editor p{font-size:15px}
+[role=status].success{color:#07543f}
