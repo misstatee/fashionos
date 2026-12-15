@@ -16,7 +16,7 @@
   const status0 = el(sec, 'p', 'กำลังโหลด…'); status0.setAttribute('role', 'status')
   let m; try { m = await call('maker', {app: row.id}) } catch { status0.textContent = 'โหลดข้อมูลจับคู่ไม่ได้'; return }
   status0.remove()
-  const known = !!m?.application; if (!known) m = {products: (m?.suggested || []).filter(x => CATS.includes(x)), province: row.province || d.province, district: m?.district || d.district, listed: m?.listed, moq: /^[1-9][0-9]{0,6}$/.test(d.moq) ? d.moq : ''}
+  const known = !!m?.application; if (!known) m = {products: (m?.suggested || []).filter(x => CATS.includes(x)), province: row.province || d.province, district: m?.district || d.district, listed: m?.listed, available_from: /เริ่มรับงานได้: [^\n]*\((20\d\d-\d\d-\d\d)\)\s*$/.exec(d.skill || '')?.[1], moq: /^[1-9][0-9]{0,6}$/.test(d.moq) ? d.moq : ''}
   const form = el(sec, 'form'); form.style.cssText = 'all:unset;display:block'
   const level = field(form, 'ระดับการตรวจ', 'level', '', {tag: 'select'})
   for (const [v, t] of [['reviewed', 'ตรวจผลงานแล้ว'], ['proven', 'ผ่านงานจริงกับเราแล้ว']]) { const o = el(level, 'option', t); o.value = v }
