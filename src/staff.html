@@ -5,7 +5,7 @@
 <header><img src="/fillshion-logo.svg" alt="{{brand}}"><small id=staff>สำหรับทีมงาน</small><button hidden id=logout>ออกจากระบบ</button></header>
 <main><form id=login><small>{{brand}} &nbsp; / &nbsp; ทีมงาน</small><h1>ดูใบสมัครผู้ผลิต</h1><label>อีเมลผู้ดูแล<input id=email type=email autocomplete=username required></label><button type=button id=magic>ส่งลิงก์เข้าใช้งานทางอีเมล</button><p><small>เปิดลิงก์ล่าสุดในเบราว์เซอร์เดิมบนเครื่องนี้เพื่อเข้าใช้โดยไม่ต้องจำรหัสผ่าน</small></p><details><summary style="cursor:pointer">ใช้รหัสผ่านแทน</summary><label>รหัสผ่าน<input type=password id=pw autocomplete=current-password></label><button>เข้าสู่ระบบ</button></details></form>
 <section hidden id=inbox><h1>รายการจากเว็บไซต์</h1><select id="source" aria-label="ประเภทฟอร์ม"><option value="supplier">ใบสมัครผู้ผลิต</option><option value="match">โจทย์งานผลิต</option></select><article><nav><input type=search id=q placeholder="ค้นหาเลขรับเรื่อง ชื่อกิจการ หรือพื้นที่" aria-label="ค้นหา"><button id=reload>โหลดใหม่</button></nav><small>เรียงจากล่าสุด · เลือกรายการเพื่อดูรายละเอียด</small><div id=rows></div><nav><button id=prev>ก่อนหน้า</button><span id=num></span><button id=next>ถัดไป</button></nav></article></section><p role=status id=msg></p></main>
-<dialog id=modal><nav><small>รายละเอียดใบสมัคร</small><button id=closeBtn>ปิด ×</button></nav><div id=info></div></dialog>
+<dialog id=modal><nav><small>รายละเอียด · เฉพาะทีมงาน</small><button id=closeBtn>ปิด ×</button></nav><div id=info></div></dialog>
 <script>
 const $=id=>document.getElementById(id),key='__PUBLIC_KEY__',rpc='/rest/v1/rpc/fashionos_inbox_v1'
 let token='',page=0,seq=0,timer,delay
@@ -34,8 +34,21 @@ async function show(ticket=null){
  if(ticket){
  const r=list[0],d=r.detail,box=$('info');box.replaceChildren();add(box,'h2',r.business)
  const dl=document.createElement('dl');box.append(dl)
- for(const [k,v] of Object.entries({'เลขรับเรื่อง':r.id,'วันที่ส่ง (เวลาไทย)':date(r),'ประเภท':r.kind,'อำเภอ / เขต':r.district,'จังหวัด':r.province,'งานที่รับ':d.skill,[match?'จำนวน':'ขั้นต่ำ']:d.moq,'ติดต่อ':d.contact})){add(dl,'dt',k);add(dl,'dd',v)}
- if(d.photo?.startsWith('data:image/jpeg;base64,')){let img=new Image();img.alt='ผลงาน';img.src=d.photo;box.append(img)}
+ const fields=match?{
+   'ประเภทคำขอ':r.kind,'แบบเสื้อผ้า / งาน':d.work,'ชนิดผ้า':d.fabric,'ไซส์':d.sizes,'จำนวน':d.quantity,
+   'ทำตัวอย่างก่อนผลิต':d.sample,'งบต่อตัว / ชุด (บาท)':d.unit_budget,'งบรวม (บาท)':d.total_budget,
+   'วันที่รับสินค้า':d.delivery,'พื้นที่ผลิต':d.area,'รายละเอียดเพิ่มเติม':d.notes,'โทรศัพท์':d.phone,
+   'LINE ID':d.line_id,'ช่องทางติดต่อเดิม':d.contact,'ยินยอมให้ใช้ข้อมูล':d.confirm?'ยินยอม':'—'
+ }:{'ประเภท':r.kind,'อำเภอ / เขต':r.district,'จังหวัด':r.province,'งานที่รับ':d.skill,'ขั้นต่ำ':d.moq,'ติดต่อ':d.contact}
+ for(const [k,v] of Object.entries({'เลขรับเรื่อง':r.id,'วันที่ส่ง (เวลาไทย)':date(r),...fields})){
+   if(v===undefined)continue
+   add(dl,'dt',k);add(dl,'dd',v)
+ }
+ const photos=match&&Array.isArray(d.photos)?d.photos.slice(0,5).map(x=>'data:image/jpeg;base64,'+x):[d.photo]
+ for(const [i,url] of photos.entries()){
+   if(typeof url!=='string'||!url.startsWith('data:image/jpeg;base64,/9j/'))continue
+   const img=new Image();img.alt=(match?'แบบเสื้อผ้า ':'ผลงาน ')+(i+1);img.src=url;box.append(img)
+ }
  $('modal').showModal();return
  }
  $('login').hidden=true;$('inbox').hidden=$('logout').hidden=false
