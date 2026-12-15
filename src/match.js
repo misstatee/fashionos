@@ -55,7 +55,7 @@
    if (left.length) { const w = el(app, 'div', null, 'band row between'); el(w, 'p', 'ยังแนบไม่สำเร็จ: ' + left.map(f => f.name).join(', ') + ' ช่างจะยังไม่เห็นไฟล์นี้'); btn(w, 'แนบอีกครั้ง', async b => { b.disabled = true; try { await attach(left) } catch {} draw(); if (left.length) status.textContent = 'ยังแนบไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง' }) }
    summary(app); if (v.files.length) files(app, v.files, call, {set textContent(x) { status.textContent = x }})
    if (n) { const g = el(app, 'div', null, 'makers'); for (const m of v.makers) card(g, m) }
-   const r = el(app, 'section', null, 'band row between'), t = el(r, 'div'); el(t, 'h2', 'ช่างสำรอง ระบบจัดหาให้'); el(t, 'p', 'ทีมงานจะหาช่างเพิ่มตามเงื่อนไขนี้ ใช้เวลา 2–3 วัน และยังไม่รับประกันว่าจะหาได้'); btn(r, 'ให้ระบบจัดหา', b => act(b, 'source'), n ? 'alt' : '')
+   const r = el(app, 'section', null, 'band row between'), t = el(r, 'div'); el(t, 'h2', 'ช่างสำรอง ระบบจัดหาให้'); el(t, 'p', 'ทีมงานจะหาช่างเพิ่มตามเงื่อนไขนี้ ใช้เวลา 2–3 วัน และหากยังไม่เจอที่ตรง เราจะแจ้งให้ทราบต่อไป'); btn(r, 'ให้ระบบจัดหา', b => act(b, 'source'), n ? 'alt' : '')
    const x = el(app, 'div', null, 'row'); if (n) el(x, 'span', 'ยังไม่ใช่ช่างที่ต้องการ'); btn(x, 'เลือกใหม่', () => { mode = 'again'; draw(); scrollTo(0, 0) }, 'alt'); note(app)
   },
   async again() {

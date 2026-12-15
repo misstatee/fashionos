@@ -9,9 +9,11 @@
   $('found-t').textContent = hits.length ? (cat || q || area ? 'ช่างที่รับงานนี้ได้ ' : 'ช่างที่พร้อมรับงาน ') + num(hits.length) + ' ทีม' : all.length ? 'ยังไม่มีช่างตรงเงื่อนไขนี้' : 'กำลังคัดเลือกช่างรุ่นแรก'; found.replaceChildren(); $('need').querySelector('button').textContent = all.length ? 'ทำใบสเปกแล้วเลือกช่าง' : 'ทำใบสเปกเสื้อผ้า'
   for (const m of hits.slice(0, 3)) { const a = el(found, 'article', null, 'who'), t = el(a, 'div', null, 'top-line'); el(t, 'b', 'ช่าง F-' + m.no); el(t, 'span', [m.district !== 'ไม่ระบุเขต' && m.district, m.province].filter(Boolean).join(' ')); el(a, 'div', m.main ? 'ถนัด' + m.main : 'รับ ' + m.products.join(', ')); el(a, 'div', 'รับต่อแบบ ' + amount(m)); el(a, 'small', m.level === 'proven' ? 'ผ่านงานจริงแล้ว' : 'ตรวจผลงานแล้ว ยังไม่เคยผ่านงานจริงกับเรา') }
   if (!hits.length) el(found, 'p', all.length ? 'ลองปรับจำนวนหรือพื้นที่ หรือส่งแบบไว้ให้ทีมงานช่วยหา' : 'ทำใบสเปกเก็บไว้ได้เลย หรือส่งแบบให้ทีมงานช่วยหาช่าง')
-  const s = el(found, 'div', null, 'who spare'); el(s, 'b', 'ช่างสำรอง ระบบจัดหาให้'); el(s, 'div', 'ใช้เวลา 2–3 วัน และยังไม่รับประกันว่าจะหาได้')
+  const s = el(found, 'div', null, 'who spare'); el(s, 'b', 'ช่างสำรอง ระบบจัดหาให้'); el(s, 'div', 'ใช้เวลา 2–3 วัน และหากยังไม่เจอที่ตรง เราจะแจ้งให้ทราบต่อไป')
   if (hits.length) el(found, 'a', hits.length > 3 ? 'ดูทั้งหมด ' + num(hits.length) + ' ทีม แยกตามเขต' : 'ดูช่างแยกตามเขต').href = '/directory.html?' + new URLSearchParams({province: area, type: cat})
  }
+ const stages = [...document.querySelectorAll('[data-stage]')], stage = () => { const v = document.querySelector('[name=stage]:checked').value; for (const x of stages) x.hidden = x.dataset.stage !== v }
+ $('stages').onchange = stage; stage()
  $('qty').oninput = $('area').onchange = show
  $('need').onsubmit = e => { e.preventDefault(); location.href = '/match.html?' + new URLSearchParams({type: cat, area: $('area').value}) }
  rpc('fillshion_areas_v1', {}).then(r => { all = r; show() }, () => { found.replaceChildren(); el(found, 'p', 'โหลดรายชื่อช่างไม่ได้ ส่งแบบไว้ก่อนได้ แล้วระบบจะหาช่างให้ในหน้าถัดไป') })
