@@ -17,7 +17,7 @@
   function draw() {
   const province = pick('province'), district = pick('district'), type = pick('type'), service = pick('service'), words = norm(pick('find')).split(/\s+/).filter(Boolean)
   const hits = all.filter(m => (!province || m.province === province) && (!district || m.district === district) && (!type || m.products.includes(type)) && (!service || kind(m, service)) && words.every(w => norm([m.province, m.district, m.type, 'f-' + m.no, ...m.products, ...m.services].filter(Boolean).join(' ')).includes(w)))
-  $('heading').textContent = ['ค้นหาผู้ผลิต', district || province, type, service].filter(Boolean).join(' · ')
+  $('heading').textContent = ['ช่าง Directory', district || province, type, service].filter(Boolean).join(' · ')
   root.replaceChildren()
   if (!hits.length) {
    const n = el(root, 'div', null, 'none'); el(n, 'h2', all.length ? 'ยังไม่มีช่างตรงเงื่อนไขนี้' : 'กำลังคัดเลือกช่างรุ่นแรก'); el(n, 'p', all.length ? 'ลองค้นพื้นที่ใกล้เคียงหรือเลือกทุกหมวด หรือส่งโจทย์ให้ทีมงานช่วยหา' : 'เมื่อทีมงานตรวจช่างแล้ว จำนวนช่างและความถนัดของแต่ละเขตจะขึ้นที่นี่')
