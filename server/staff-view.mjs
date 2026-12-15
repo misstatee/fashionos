@@ -33,7 +33,7 @@ export function login(nonce,notice='',disabled=false){
 }
 
 export function dashboard(nonce,ttl){
- return frame(nonce,true)+`<main><section id=inbox><h1>รายการจากเว็บไซต์</h1><select id="source" aria-label="ประเภทฟอร์ม"><option value="supplier">ใบสมัครผู้ผลิต</option><option value="match">โจทย์งานผลิต</option><option value="jobs">งานจับคู่ช่าง</option></select><article><nav><input type=search id=q maxlength=120 placeholder="ค้นหาเลขรับเรื่อง ชื่อกิจการ หรือพื้นที่" aria-label="ค้นหา"><button id=reload>โหลดใหม่</button></nav><small>เรียงจากล่าสุด · เลือกรายการเพื่อดูรายละเอียด</small><div id=rows></div><nav><button id=prev>ก่อนหน้า</button><span id=num></span><button id=next>ถัดไป</button></nav></article></section><p role=status id=msg></p></main>
+ return frame(nonce,true)+`<main><section id=inbox><h1>รายการจากเว็บไซต์</h1><select id="source" aria-label="ประเภทฟอร์ม"><option value="supplier">ใบสมัครผู้ผลิต</option><option value="match">โจทย์งานผลิต</option><option value="jobs">งานจับคู่ช่าง</option><option value="talk">ข้อความช่าง</option></select><article><nav><input type=search id=q maxlength=120 placeholder="ค้นหาเลขรับเรื่อง ชื่อกิจการ หรือพื้นที่" aria-label="ค้นหา"><button id=reload>โหลดใหม่</button></nav><small>เรียงจากล่าสุด · เลือกรายการเพื่อดูรายละเอียด</small><div id=rows></div><nav><button id=prev>ก่อนหน้า</button><span id=num></span><button id=next>ถัดไป</button></nav></article></section><p role=status id=msg></p></main>
 <link rel="stylesheet" href="/staff-match.css" nonce="${nonce}"><script nonce="${nonce}" src="/staff-match.js"></script>
 <dialog id=modal><nav><small>รายละเอียด · เฉพาะทีมงาน</small><button id=closeBtn>ปิด ×</button></nav><div id=info></div></dialog>
 <script nonce="${nonce}">
@@ -59,9 +59,9 @@ async function matchCall(op,data){
 }
 async function show(ticket=null){
  const id=++seq;$('msg').textContent='กำลังโหลด…'
- const jobs=$('source').value==='jobs';$('q').hidden=jobs;$('prev').hidden=$('next').hidden=$('num').hidden=jobs
+ const talk=$('source').value==='talk',jobs=talk||$('source').value==='jobs';$('q').hidden=jobs;$('prev').hidden=$('next').hidden=$('num').hidden=jobs
  if(jobs){
- try{$('rows').replaceChildren();const box=document.createElement('div');await FillshionStaff.jobs(box,matchCall,location.origin);if(id!==seq)return;$('rows').replaceChildren(box);$('msg').textContent=''}
+ try{$('rows').replaceChildren();const box=document.createElement('div');await FillshionStaff[talk?'inbox':'jobs'](box,matchCall,location.origin);if(id!==seq)return;$('rows').replaceChildren(box);$('msg').textContent=''}
  catch{if(id===seq)$('msg').textContent='โหลดข้อมูลไม่ได้ กรุณาลองใหม่'}
  return
  }
@@ -113,6 +113,8 @@ $('source').onchange=()=>{clearTimeout(delay);page=0;$('q').value='';show()}
 $('q').oninput=()=>{clearTimeout(delay);seq++;page=0;$('rows').replaceChildren();$('prev').disabled=$('next').disabled=true;delay=setTimeout(()=>show(),300)}
 $('reload').onclick=()=>{page=0;show()};$('prev').onclick=()=>{page--;show()};$('next').onclick=()=>{page++;show()}
 
+FillshionStaff.badge=n=>{$('source').querySelector('[value=talk]').textContent='ข้อความช่าง'+(n?' ('+n+' ใหม่)':'')}
+matchCall('inbox',{}).then(l=>FillshionStaff.badge(l.filter(x=>x.unread).length)).catch(()=>{})
 show()
 </script></html>`
 }

@@ -21,3 +21,8 @@
 .fm .fm-link{overflow-wrap:anywhere;font-size:14px;background:#f1f6f3;border-radius:10px;padding:10px 12px;margin:10px 0 0}
 .fm dl{margin:14px 0}.fm dt{color:#54716b;font-size:14px}.fm dd{margin:0 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}
 .fm [role=status]{min-height:1.6em}
+
+.fm .fm-last{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:2px 0}
+.fm .fm-log{display:flex;flex-direction:column;gap:10px;max-height:46vh;overflow:auto;padding:6px 2px;margin:8px 0}
+.fm .fm-msg{align-self:flex-start;max-width:84%;background:#eef5f1;border-radius:16px;padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.fm .fm-msg.team{align-self:flex-end;background:#f9dfe2}.fm .fm-msg.system{align-self:center;background:none;text-align:center;font-size:14px;max-width:94%}.fm .fm-msg small{display:block}

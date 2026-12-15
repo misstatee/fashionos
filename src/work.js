@@ -27,5 +27,6 @@
   stop(); token = location.hash.slice(1); app.replaceChildren(); el(app, 'p', 'กำลังเปิดงาน…')
   try { v = await call('view'); draw() } catch (e) { app.replaceChildren(); el(app, 'h1', e.status ? 'ลิงก์นี้ใช้ไม่ได้แล้ว' : 'เปิดงานไม่ได้'); el(app, 'p', e.status ? 'อาจมีลิงก์ใหม่แทน ขอลิงก์ล่าสุดจากทีมงานได้ค่ะ' : 'ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง'); btn(app, 'ลองอีกครั้ง', open) }
  }
+ try { document.getElementById('home').hidden = !localStorage.getItem('fillshion-maker') } catch {}
  window.onhashchange = open; open()
 })()

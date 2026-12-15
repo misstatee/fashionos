@@ -98,8 +98,9 @@ export default async function staff(req,res) {
       if(!sid)return deny(401)
       if(req.body?.match){
         const {op,app,job,offer,maker,ready,p}=req.body.match
-        if(!['maker','maker_save','jobs','link','assign','notfound'].includes(op))return deny(400)
-        const result=await gateway({op,app,job,offer,maker,ready,p,sid},env,'fillshion_match_gateway_v1')
+        const talk=['inbox','thread','note','page'].includes(op)
+        if(!talk&&!['maker','maker_save','jobs','link','assign','notfound'].includes(op))return deny(400)
+        const result=await gateway({op,app,job,offer,maker,ready,p,sid},env,talk?'fillshion_maker_gateway_v1':'fillshion_match_gateway_v1')
         if(!result.ok){cookie(res);return deny(401)}
         return send(200,JSON.stringify(result.data??null),'application/json')
       }
