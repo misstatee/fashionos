@@ -66,6 +66,10 @@ window.Pack = (() => {
   let P = blank(), photo = null, list = [], timer, count = 0, uid = 0
   try { const d = JSON.parse(localStorage.getItem(DRAFT)); if (d && Array.isArray(d.sizes) && Array.isArray(d.parts) && d.cm) P = {...P, ...d} } catch {}
   if (P.delivery && P.delivery <= day(0)) P.delivery = ''
+  // ค่าที่เลือกมาจากหน้าเจ้าของแบรนด์
+  const ask = new URLSearchParams(location.search), kind = ask.get('type'), where = ask.get('area')
+  if (categories.includes(kind) && kind !== P.category) { P.category = kind; P.garment = ''; P.sizes = [] }
+  if (where && [...areas.options].some(o => o.value === where)) P.area = where
   const left = el(app, 'div', null, 'pack-head'), h = el(left, 'h1', 'ทำใบสเปกเสื้อผ้า'); el(h, 'span', 'ไว้คุยกับช่าง'); el(left, 'p', 'เลือกทรง ใส่ขนาด แล้วแนบรูป ได้ใบสเปก (tech pack) เป็น PDF ดาวน์โหลดเก็บไว้ หรือส่งเข้าระบบเพื่อหาช่างต่อได้'); head?.(left)
   const side = el(app, 'aside', null, 'pack-sheet'), f = el(app, 'form', null, 'pack-form'); side.setAttribute('aria-label', 'ตัวอย่างใบสเปก')
   const view = el(side, 'div', null, 'pages'), tools = el(side, 'div', null, 'row between'); el(tools, 'small', 'ช่างจะได้รับใบนี้เป็น PDF'); const dlb = btn(tools, 'ดาวน์โหลด PDF', async b => { b.disabled = true; const u = URL.createObjectURL(await make()), a = document.createElement('a'); a.href = u; a.download = fileName(); a.click(); setTimeout(() => URL.revokeObjectURL(u), 6e4); b.disabled = false }, 'alt')
