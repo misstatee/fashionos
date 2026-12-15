@@ -28,8 +28,8 @@ function ipBucket(req) {
   return 'unknown'
 }
 
-async function gateway(p, env) {
-  const endpoint = new URL('/rest/v1/rpc/fillshion_staff_gateway',env.SUPABASE_URL)
+async function gateway(p, env, fn='fillshion_staff_gateway') {
+  const endpoint = new URL('/rest/v1/rpc/'+fn,env.SUPABASE_URL)
   if(endpoint.protocol!=='https:' || !endpoint.hostname.endsWith('.supabase.co'))throw Error()
   const r = await fetch(endpoint, {
     method:'POST',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(8000),
@@ -95,6 +95,13 @@ export default async function staff(req,res) {
     if(Number(req.headers['content-length'])>8192)return deny(413)
     if(isJson){
       if(!sid)return deny(401)
+      if(req.body?.match){
+        const {op,app,job,offer,maker,ready,p}=req.body.match
+        if(!['maker','maker_save','jobs','link','assign','notfound'].includes(op))return deny(400)
+        const result=await gateway({op,app,job,offer,maker,ready,p,sid},env,'fillshion_match_gateway_v1')
+        if(!result.ok){cookie(res);return deny(401)}
+        return send(200,JSON.stringify(result.data??null),'application/json')
+      }
       const {source,ticket,term,page}=req.body||{}
       if(!['supplier','match'].includes(source) || typeof term!=='string'||term.length>120||
          !Number.isInteger(page)||page<0||page>100000||

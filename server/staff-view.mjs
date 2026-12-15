@@ -33,7 +33,8 @@ export function login(nonce,notice='',disabled=false){
 }
 
 export function dashboard(nonce,ttl){
- return frame(nonce,true)+`<main><section id=inbox><h1>รายการจากเว็บไซต์</h1><select id="source" aria-label="ประเภทฟอร์ม"><option value="supplier">ใบสมัครผู้ผลิต</option><option value="match">โจทย์งานผลิต</option></select><article><nav><input type=search id=q maxlength=120 placeholder="ค้นหาเลขรับเรื่อง ชื่อกิจการ หรือพื้นที่" aria-label="ค้นหา"><button id=reload>โหลดใหม่</button></nav><small>เรียงจากล่าสุด · เลือกรายการเพื่อดูรายละเอียด</small><div id=rows></div><nav><button id=prev>ก่อนหน้า</button><span id=num></span><button id=next>ถัดไป</button></nav></article></section><p role=status id=msg></p></main>
+ return frame(nonce,true)+`<main><section id=inbox><h1>รายการจากเว็บไซต์</h1><select id="source" aria-label="ประเภทฟอร์ม"><option value="supplier">ใบสมัครผู้ผลิต</option><option value="match">โจทย์งานผลิต</option><option value="jobs">งานจับคู่ช่าง</option></select><article><nav><input type=search id=q maxlength=120 placeholder="ค้นหาเลขรับเรื่อง ชื่อกิจการ หรือพื้นที่" aria-label="ค้นหา"><button id=reload>โหลดใหม่</button></nav><small>เรียงจากล่าสุด · เลือกรายการเพื่อดูรายละเอียด</small><div id=rows></div><nav><button id=prev>ก่อนหน้า</button><span id=num></span><button id=next>ถัดไป</button></nav></article></section><p role=status id=msg></p></main>
+<link rel="stylesheet" href="/staff-match.css" nonce="${nonce}"><script nonce="${nonce}" src="/staff-match.js"></script>
 <dialog id=modal><nav><small>รายละเอียด · เฉพาะทีมงาน</small><button id=closeBtn>ปิด ×</button></nav><div id=info></div></dialog>
 <script nonce="${nonce}">
 const $=id=>document.getElementById(id)
@@ -50,8 +51,20 @@ setTimeout(expire,${ttl}*1000)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()>=expires)expire()})
 $('logout').onsubmit=clearInbox
 function date(r){return new Date(r.submitted).toLocaleString('th-TH',{timeZone:'Asia/Bangkok',dateStyle:'medium',timeStyle:'short'})}
+async function matchCall(op,data){
+ const r=await fetch('/api/staff',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({match:{op,...data}})})
+ if(r.status===401){expire();throw Error()}
+ if(!r.ok)throw Error()
+ return r.json()
+}
 async function show(ticket=null){
  const id=++seq;$('msg').textContent='กำลังโหลด…'
+ const jobs=$('source').value==='jobs';$('q').hidden=jobs;$('prev').hidden=$('next').hidden=$('num').hidden=jobs
+ if(jobs){
+ try{$('rows').replaceChildren();const box=document.createElement('div');await FillshionStaff.jobs(box,matchCall,location.origin);if(id!==seq)return;$('rows').replaceChildren(box);$('msg').textContent=''}
+ catch{if(id===seq)$('msg').textContent='โหลดข้อมูลไม่ได้ กรุณาลองใหม่'}
+ return
+ }
  if(!ticket){$('rows').replaceChildren();$('prev').disabled=$('next').disabled=true}
  try{
  const match=$('source').value==='match'
@@ -81,7 +94,9 @@ async function show(ticket=null){
    if(typeof url!=='string'||!url.startsWith('data:image/jpeg;base64,/9j/'))continue
    const img=new Image();img.alt=(match?'แบบเสื้อผ้า ':'ผลงาน ')+(i+1);img.src=url;box.append(img)
  }
- $('modal').showModal();return
+ $('modal').showModal()
+ if(!match)FillshionStaff.maker(box,r,matchCall)
+ return
  }
 
  $('prev').disabled=!page;$('next').disabled=list.length<=20;$('num').textContent='หน้า '+(page+1)
