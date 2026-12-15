@@ -25,7 +25,7 @@
  }
  const b64 = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.onerror = no; r.readAsDataURL(f) })
  function picker(p, max) {
-  const l = el(p, 'label', 'แนบ techpack'), i = el(l, 'input'), s = el(p, 'small', 'PDF, JPG หรือ PNG ไม่เกิน ' + max + ' ไฟล์ ไฟล์ละไม่เกิน 3 MB'); i.type = 'file'; i.multiple = true; i.accept = 'application/pdf,image/jpeg,image/png'; i.id = 'techpack'; s.setAttribute('aria-live', 'polite'); let list = []
+  const l = el(p, 'label', 'แนบไฟล์แบบหรือใบสเปก'), i = el(l, 'input'), s = el(p, 'small', 'PDF, JPG หรือ PNG ไม่เกิน ' + max + ' ไฟล์ ไฟล์ละไม่เกิน 3 MB'); i.type = 'file'; i.multiple = true; i.accept = 'application/pdf,image/jpeg,image/png'; i.id = 'techpack'; s.setAttribute('aria-live', 'polite'); let list = []
   i.onchange = () => { const all = [...i.files], ok = all.filter(f => ['application/pdf', 'image/jpeg', 'image/png'].includes(f.type) && f.size <= 3145728 && f.size >= 64); list = ok.slice(0, max); s.textContent = (list.length ? 'เลือกแล้ว: ' + list.map(f => f.name).join(', ') : 'ยังไม่ได้เลือกไฟล์') + (list.length < all.length ? ' · มีไฟล์ที่ใช้ไม่ได้ ตรวจชนิดและขนาดไฟล์' : '') }
   return async () => { for (const f of list) v = await call('attach', {name: f.name.slice(0, 120), mime: f.type, data: await b64(f)}) }
  }

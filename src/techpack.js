@@ -35,7 +35,7 @@ window.Pack = (() => {
   const font = (n, b = 400) => { c.font = b + ' ' + n + 'px Prompt,"Noto Sans Thai",sans-serif' }, text = (t, x, yy, n, b, col = INK) => { font(n, b); c.fillStyle = col; c.fillText(t, x, yy) }
   const open = () => { const k = document.createElement('canvas'); k.width = W; k.height = H; c = k.getContext('2d'); pages.push(k); c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.textBaseline = 'alphabetic'; c.fillStyle = '#A6D3C9'; c.fillRect(0, 0, W, 18); text('จำนวน วันส่ง และราคา ให้ยึดตามหน้างานใน ' + BRAND, M, H - 48, 21, 400, SOFT); c.textAlign = 'right'; text('หน้า ' + pages.length, W - M, H - 48, 21, 400, SOFT); c.textAlign = 'left'; y = 80 }
   const room = h => { if (y + h > H - 110) open() }
-  open(); text('Tech pack', M, 106, 50, 600); c.textAlign = 'right'; text(BRAND + ' · ' + date(day(0)), W - M, 104, 24, 400, SOFT); c.textAlign = 'left'
+  open(); text('ใบสเปกเสื้อผ้า', M, 106, 46, 600); const tw = c.measureText('ใบสเปกเสื้อผ้า').width; text('Tech pack', M + tw + 18, 106, 26, 400, SOFT); c.textAlign = 'right'; text(BRAND + ' · ' + date(day(0)), W - M, 104, 24, 400, SOFT); c.textAlign = 'left'
   font(28, 500); const title = wrap(c, P.name || [P.garment, P.category].filter(Boolean).join(' · ') || 'ยังไม่ได้เลือกแบบ', W - 2 * M).slice(0, 2); title.forEach((t, i) => text(t, M, 156 + i * 38, 28, 500)); const top = 176 + title.length * 22, bw = 540, bh = 470
   c.fillStyle = '#F5D0D4'; c.fillRect(M, top, bw, bh); const s = shape(P)
   if (photo) { const k = Math.min((bw - 24) / photo.width, (bh - 24) / photo.height), w = photo.width * k, h = photo.height * k; c.drawImage(photo, M + (bw - w) / 2, top + (bh - h) / 2, w, h) }
@@ -66,17 +66,17 @@ window.Pack = (() => {
   let P = blank(), photo = null, list = [], timer, count = 0, uid = 0
   try { const d = JSON.parse(localStorage.getItem(DRAFT)); if (d && Array.isArray(d.sizes) && Array.isArray(d.parts) && d.cm) P = {...P, ...d} } catch {}
   if (P.delivery && P.delivery <= day(0)) P.delivery = ''
-  const left = el(app, 'div', null, 'pack-head'), h = el(left, 'h1', 'ทำ tech pack ที่นี่'); el(h, 'span', 'ส่งให้ช่างได้เลย'); el(left, 'p', 'แตะเลือกแบบ ใส่ขนาด แล้วแนบรูป ระบบทำใบสเปกให้ช่างอ่าน คุณเลือกช่าง คุย และตกลงราคาต่อในหน้านี้'); head?.(left)
-  const side = el(app, 'aside', null, 'pack-sheet'), f = el(app, 'form', null, 'pack-form'); side.setAttribute('aria-label', 'ตัวอย่าง tech pack')
+  const left = el(app, 'div', null, 'pack-head'), h = el(left, 'h1', 'ทำใบสเปกเสื้อผ้า'); el(h, 'span', 'ไว้คุยกับช่าง'); el(left, 'p', 'เลือกทรง ใส่ขนาด แล้วแนบรูป ได้ใบสเปก (tech pack) เป็น PDF ดาวน์โหลดเก็บไว้ หรือส่งเข้าระบบเพื่อหาช่างต่อได้'); head?.(left)
+  const side = el(app, 'aside', null, 'pack-sheet'), f = el(app, 'form', null, 'pack-form'); side.setAttribute('aria-label', 'ตัวอย่างใบสเปก')
   const view = el(side, 'div', null, 'pages'), tools = el(side, 'div', null, 'row between'); el(tools, 'small', 'ช่างจะได้รับใบนี้เป็น PDF'); const dlb = btn(tools, 'ดาวน์โหลด PDF', async b => { b.disabled = true; const u = URL.createObjectURL(await make()), a = document.createElement('a'); a.href = u; a.download = fileName(); a.click(); setTimeout(() => URL.revokeObjectURL(u), 6e4); b.disabled = false }, 'alt')
-  const fileName = () => 'techpack ' + (P.name || P.garment || 'fillshion').replace(/[\\/:*?"<>|]/g, ' ').slice(0, 60) + '.pdf', make = async () => { await document.fonts?.ready; return pdf(sheet(P, photo)) }
-  const paint = () => { clearTimeout(timer); timer = setTimeout(() => { const p = sheet(P, photo); p.forEach((k, i) => { k.setAttribute('role', 'img'); k.setAttribute('aria-label', 'ใบ tech pack หน้า ' + (i + 1)) }); view.replaceChildren(...p) }, 120) }
+  const fileName = () => 'ใบสเปก ' + (P.name || P.garment || 'fillshion').replace(/[\\/:*?"<>|]/g, ' ').slice(0, 60) + '.pdf', make = async () => { await document.fonts?.ready; return pdf(sheet(P, photo)) }
+  const paint = () => { clearTimeout(timer); timer = setTimeout(() => { const p = sheet(P, photo); p.forEach((k, i) => { k.setAttribute('role', 'img'); k.setAttribute('aria-label', 'ใบสเปกหน้า ' + (i + 1)) }); view.replaceChildren(...p) }, 120) }
   const change = () => { try { localStorage.setItem(DRAFT, JSON.stringify(P)) } catch {} paint() }
   function row(title, hint, only) { const s = el(f, 'section', null, 'q'), id = 'q' + ++uid, t = el(s, 'div', null, 'q-name'), b = el(t, 'h2', title); b.id = id; if (hint) el(t, 'small', hint); const v = el(s, 'div', null, 'q-body'); v.setAttribute('role', 'group'); v.setAttribute('aria-labelledby', id); s.only = only; return v }
   function chips(p, items, get, set, multi) { const name = 'c' + ++uid, box = el(p, 'div', null, 'chips'); for (const it of items) { const [val, label] = Array.isArray(it) ? it : [it, it], l = el(box, 'label', null, 'chip'), i = el(l, 'input'); i.type = multi ? 'checkbox' : 'radio'; i.name = name; i.value = val; i.checked = multi ? get().includes(val) : get() === val; el(l, 'span', label); i.onchange = () => { set(val, i.checked); change() } } return box }
   function input(p, label, k, a = {}, tag = 'input') { const l = el(p, 'label', label), i = el(l, tag); Object.assign(i, a); i.id = 'f-' + k; i.value = P[k]; i.oninput = () => { P[k] = i.value; change() }; return i }
 
-  chips(row('เริ่มจากอะไร'), [['make', 'ทำ tech pack ที่นี่'], ['have', 'มี tech pack แล้ว']], () => P.path, v => { P.path = v; mode() })
+  chips(row('มีใบสเปกหรือยัง'), [['make', 'ยังไม่มี ทำที่นี่'], ['have', 'มีไฟล์แบบแล้ว']], () => P.path, v => { P.path = v; mode() })
   const kindRow = row('หมวดเสื้อผ้า'), shapeRow = row('ทรง', '', 'make'), sizeRow = row('ไซส์และจำนวน', 'สูงสุด 8 ไซส์'), cmRow = row('ขนาด', 'ไม่บังคับ', 'make')
   chips(kindRow, categories, () => P.category, v => { const g = x => SIZE[x] || ADULT; if (g(P.category) !== g(v)) P.sizes = []; P.category = v; if (!(KIND[v] || TOP).includes(P.garment)) P.garment = ''; shapes(); sizes(); table() })
   function shapes() { shapeRow.replaceChildren(); chips(shapeRow, KIND[P.category] || TOP, () => P.garment, v => { P.garment = v; table() }) }
@@ -112,14 +112,14 @@ window.Pack = (() => {
 
   function mode() {
    const mk = P.path === 'make'; app.classList.toggle('have', !mk); for (const s of [...f.querySelectorAll('.q,.sub')]) s.hidden = s.only === 'make' && !mk; list = list.slice(0, max())
-   dt.textContent = mk ? 'แนบรูปแบบหรือภาพอ้างอิง' : 'วาง tech pack ตรงนี้'; ds.textContent = 'ลากไฟล์มาวาง หรือแตะเพื่อเลือก · PDF, JPG, PNG ไม่เกิน ' + max() + ' ไฟล์ ไฟล์ละไม่เกิน 3 MB'; shown('')
+   dt.textContent = mk ? 'แนบรูปแบบหรือภาพอ้างอิง' : 'วางไฟล์แบบหรือ tech pack ตรงนี้'; ds.textContent = 'ลากไฟล์มาวาง หรือแตะเพื่อเลือก · PDF, JPG, PNG ไม่เกิน ' + max() + ' ไฟล์ ไฟล์ละไม่เกิน 3 MB'; shown('')
   }
   const stopAt = (node, m) => { status.textContent = m; node.closest('.q').scrollIntoView({block: 'center'}); (node.querySelector('input') || node).focus({preventScroll: true}); const b = el(node, 'p', m, 'bad'); setTimeout(() => b.remove(), 6000) }
   f.noValidate = true
   f.onsubmit = async e => {
    e.preventDefault(); if (go.disabled) return; const mk = P.path === 'make'; status.textContent = ''
    if (!P.category) return stopAt(kindRow, 'เลือกหมวดเสื้อผ้าก่อน'); if (mk && !P.garment) return stopAt(shapeRow, 'เลือกทรงก่อน'); if (!P.sizes.length) return stopAt(sizeRow, 'เลือกอย่างน้อย 1 ไซส์'); if (P.sizes.some(s => !s.q) || total(P) > 9999999) return stopAt(sizeRow, 'ใส่จำนวนให้ครบทุกไซส์')
-   if (!list.length && (!mk || !shape(P).body)) return stopAt(up, mk ? 'ทรงนี้ต้องแนบรูปแบบ ช่างจึงจะเห็นว่าทำอะไร' : 'แนบไฟล์ tech pack ก่อน')
+   if (!list.length && (!mk || !shape(P).body)) return stopAt(up, mk ? 'ทรงนี้ต้องแนบรูปแบบ ช่างจึงจะเห็นว่าทำอะไร' : 'แนบไฟล์แบบก่อน')
    if (!f.reportValidity()) return
    go.disabled = true; status.textContent = 'กำลังส่ง…'
    const d = {category: P.category, quantity: String(total(P)), delivery: P.delivery, budget: P.budget, area: P.area, sizes: sizesText(P), fabric: P.fabric.trim(), notes: P.notes.trim()}
