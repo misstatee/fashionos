@@ -16,5 +16,5 @@ function clips(html) {
 }
 for(const file of assets){
  const data=readFileSync('src/'+file)
- writeFileSync('dist/'+file,/\.(webp|mp4)$/.test(file)?data:render(file,file==='index.html'?clips(data.toString()):data.toString()).replaceAll('__SUPABASE_URL__',SUPABASE_URL).replaceAll('__PUBLIC_KEY__',SUPABASE_PUBLISHABLE_KEY).replaceAll('__SITE_URL__',SITE_URL))
+ writeFileSync('dist/'+file,/\.(webp|mp4|gif|ico)$/.test(file)?data:render(file,file==='index.html'?clips(data.toString()):data.toString()).replaceAll('__SUPABASE_URL__',SUPABASE_URL).replaceAll('__PUBLIC_KEY__',SUPABASE_PUBLISHABLE_KEY).replaceAll('__SITE_URL__',SITE_URL))
 }
