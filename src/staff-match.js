@@ -16,7 +16,7 @@
   const status0 = el(sec, 'p', 'กำลังโหลด…'); status0.setAttribute('role', 'status')
   let m; try { m = await call('maker', {app: row.id}) } catch { status0.textContent = 'โหลดข้อมูลจับคู่ไม่ได้'; return }
   status0.remove()
-  const known = !!m?.application; if (!known) m = {products: (m?.suggested || []).filter(x => CATS.includes(x)), province: row.province || d.province, moq: /^[1-9][0-9]{0,6}$/.test(d.moq) ? d.moq : ''}
+  const known = !!m?.application; if (!known) m = {products: (m?.suggested || []).filter(x => CATS.includes(x)), province: row.province || d.province, district: m?.district || d.district, listed: m?.listed, moq: /^[1-9][0-9]{0,6}$/.test(d.moq) ? d.moq : ''}
   const form = el(sec, 'form'); form.style.cssText = 'all:unset;display:block'
   const level = field(form, 'ระดับการตรวจ', 'level', '', {tag: 'select'})
   for (const [v, t] of [['reviewed', 'ตรวจผลงานแล้ว'], ['proven', 'ผ่านงานจริงกับเราแล้ว']]) { const o = el(level, 'option', t); o.value = v }
@@ -26,16 +26,16 @@
   const main = field(form, 'หมวดที่ถนัดที่สุด', 'main_product', '', {tag: 'select'})
   el(main, 'option', 'ยังไม่ระบุ').value = ''; for (const c of CATS) el(main, 'option', c); main.value = m.main_product || ''
   const two = el(form, 'div', null, 'fm-two')
-  field(two, 'จังหวัด', 'province', m.province, {required: true, maxLength: 60})
+  field(two, 'จังหวัด', 'province', m.province, {required: true, maxLength: 60}); field(two, 'เขต / อำเภอ', 'district', m.district || d.district, {maxLength: 60})
   field(two, 'ขั้นต่ำต่อแบบ (ตัว)', 'moq', m.moq, {type: 'number', min: 1, max: 9999999})
   field(two, 'รับได้สูงสุดต่อแบบ (ตัว)', 'max_qty', m.max_qty, {type: 'number', min: 1, max: 9999999})
   field(two, 'เย็บได้วันละ (ตัว)', 'per_day', m.per_day, {type: 'number', min: 1, max: 99999})
   field(two, 'ราคาเริ่มต้นต่อตัว (บาท)', 'start_price', m.start_price, {type: 'number', min: 1, max: 9999999, step: '.01'})
   field(two, 'เริ่มรับงานได้วันที่', 'available_from', m.available_from, {type: 'date'})
   const flags = el(form, 'div', null, 'fm-checks')
-  check(flags, 'ลูกค้าเก่ายืนยันแล้ว', 'reference_ok', m.reference_ok); check(flags, 'พักรับงาน', 'paused', m.paused)
+  check(flags, 'ลูกค้าเก่ายืนยันแล้ว', 'reference_ok', m.reference_ok); check(flags, 'พักรับงาน', 'paused', m.paused); check(flags, 'แสดงในหน้าค้นหาผู้ผลิต (ช่างยินยอมแล้ว)', 'listed', m.listed)
   const save = el(form, 'button', known ? 'บันทึกการแก้ไข' : 'เพิ่มเข้ารายชื่อจับคู่'), status = el(form, 'p'); status.setAttribute('role', 'status')
-  form.onsubmit = e => { e.preventDefault(); const f = new FormData(form), p = Object.fromEntries(f); p.products = f.getAll('products'); p.reference_ok = f.has('reference_ok'); p.paused = f.has('paused')
+  form.onsubmit = e => { e.preventDefault(); const f = new FormData(form), p = Object.fromEntries(f); p.products = f.getAll('products'); p.reference_ok = f.has('reference_ok'); p.paused = f.has('paused'); p.listed = f.has('listed')
    if (!p.products.length) { status.textContent = 'เลือกหมวดที่รับอย่างน้อย 1 หมวด'; return }
    if (p.main_product && !p.products.includes(p.main_product)) { status.textContent = 'หมวดที่ถนัดที่สุดต้องอยู่ในหมวดที่รับ'; return }
    guard(save, status, async () => { const r = await call('maker_save', {app: row.id, p}); save.textContent = 'บันทึกการแก้ไข'; status.textContent = 'บันทึกแล้ว ลูกค้าจะเห็นเป็น ช่าง F-' + r.no }) }

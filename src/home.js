@@ -35,6 +35,8 @@
    add(count,'a',rows.length?rows.length+' ผู้ผลิตที่ผ่านการทดลองงาน':'กำลังคัดเลือกช่างเสื้อผ้าเด็กรุ่นแรก',rows.length?'/directory.html':'/brand-post.html')
    if(!rows.length){root.textContent=''}
   }
+  // หน้าค้นหาแสดงช่างตามเขตจาก areas.js
+  if(!home&&!rows.length)return
   const hits=home?rows.filter(x=>x.featured).slice(0,6):rows.filter(x=>matches(x.profile))
   if(!home||hits.length){
    root.style.cssText='display:block;max-width:1000px;margin:auto;padding:12px 4%'
