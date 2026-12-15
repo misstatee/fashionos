@@ -8,6 +8,24 @@
  async function guard(btn, status, fn) { btn.disabled = true; status.textContent = ''; try { await fn() } catch { status.textContent = 'ทำรายการไม่สำเร็จ ตรวจข้อมูลหรือเข้าสู่ระบบใหม่แล้วลองอีกครั้ง' } finally { if (btn.isConnected) btn.disabled = false } }
  async function copy(text, status, done) { try { await navigator.clipboard.writeText(text); status.textContent = done } catch { status.textContent = 'คัดลอกอัตโนมัติไม่ได้ กรุณาเลือกข้อความแล้วคัดลอกเอง' } }
 
+ // Make a fresh thumbnail with no original file metadata.
+ async function thumbnail(url) {
+  const img = new Image()
+  if (!url?.startsWith('data:image/jpeg;base64,/9j/')) throw Error()
+  img.src = url
+  await img.decode()
+  const canvas = document.createElement('canvas')
+  for (const size of [320, 240, 160, 100]) {
+   const ratio = Math.min(1, size / Math.max(img.width, img.height))
+   canvas.width = Math.max(1, img.width * ratio)
+   canvas.height = Math.max(1, img.height * ratio)
+   canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height)
+   const jpeg = canvas.toDataURL('image/jpeg', .77)
+   if (jpeg.length <= 32000) return jpeg
+  }
+  throw Error()
+ }
+
  // ใบสมัคร → ช่างที่ตรวจแล้ว
  async function maker(box, row, call) {
   const sec = el(box, 'section', null, 'fm'), d = row.detail || {}
@@ -16,6 +34,7 @@
   const status0 = el(sec, 'p', 'กำลังโหลด…'); status0.setAttribute('role', 'status')
   let m; try { m = await call('maker', {app: row.id}) } catch { status0.textContent = 'โหลดข้อมูลจับคู่ไม่ได้'; return }
   status0.remove()
+  const canList = m?.listing_allowed === true, canShare = canList && m?.photo_allowed === true && !!d.photo
   const known = !!m?.application; if (!known) m = {products: (m?.suggested || []).filter(x => CATS.includes(x)), province: row.province || d.province, district: m?.district || d.district, listed: m?.listed, available_from: /เริ่มรับงานได้: [^\n]*\((20\d\d-\d\d-\d\d)\)\s*$/.exec(d.skill || '')?.[1], moq: /^[1-9][0-9]{0,6}$/.test(d.moq) ? d.moq : ''}
   const form = el(sec, 'form'); form.style.cssText = 'all:unset;display:block'
   const level = field(form, 'ระดับการตรวจ', 'level', '', {tag: 'select'})
@@ -32,13 +51,22 @@
   field(two, 'เย็บได้วันละ (ตัว)', 'per_day', m.per_day, {type: 'number', min: 1, max: 99999})
   field(two, 'ราคาเริ่มต้นต่อตัว (บาท)', 'start_price', m.start_price, {type: 'number', min: 1, max: 9999999, step: '.01'})
   field(two, 'เริ่มรับงานได้วันที่', 'available_from', m.available_from, {type: 'date'})
+  field(two, 'กำลังผลิตต่อเดือน (ตัว) ตามที่ช่างแจ้ง', 'monthly_capacity', m.monthly_capacity, {type:'number', min:1, max:9999999})
+  const queue = field(two, 'สถานะคิวที่ช่างยืนยัน', 'queue_state', '', {tag:'select'})
+  for (const [value, label] of [['','ไม่ระบุ'],['open','รับงานได้'],['limited','คิวใกล้เต็ม'],['full','คิวเต็ม']]) el(queue,'option',label).value = value
+  queue.value = m.queue_state || ''
   const flags = el(form, 'div', null, 'fm-checks')
-  check(flags, 'ลูกค้าเก่ายืนยันแล้ว', 'reference_ok', m.reference_ok); check(flags, 'พักรับงาน', 'paused', m.paused); check(flags, 'แสดงในหน้าค้นหาผู้ผลิต (ช่างยินยอมแล้ว)', 'listed', m.listed)
+  check(flags, 'ลูกค้าเก่ายืนยันแล้ว', 'reference_ok', m.reference_ok); check(flags, 'พักรับงาน', 'paused', m.paused); const listing = check(flags, canList ? 'อนุมัติแสดงในแผนที่และหน้าค้นหา' : 'ไม่มีความยินยอมให้เผยแพร่', 'listed', canList && m.listed)
+  listing.disabled = !canList
+  const share = check(flags, canShare ? 'ตรวจรูปแล้ว ไม่มีข้อมูลส่วนตัวหรือช่องทางติดต่อ อนุมัติให้แสดงรูป' : 'ไม่มีรูปที่อนุญาตให้เผยแพร่', 'share_photo', !!m.public_preview && canShare)
+  listing.onchange = () => { share.disabled = !canShare || !listing.checked; if (share.disabled) share.checked = false }
+  listing.onchange()
   const save = el(form, 'button', known ? 'บันทึกการแก้ไข' : 'เพิ่มเข้ารายชื่อจับคู่'), status = el(form, 'p'); status.setAttribute('role', 'status')
   form.onsubmit = e => { e.preventDefault(); const f = new FormData(form), p = Object.fromEntries(f); p.products = f.getAll('products'); p.reference_ok = f.has('reference_ok'); p.paused = f.has('paused'); p.listed = f.has('listed')
    if (!p.products.length) { status.textContent = 'เลือกหมวดที่รับอย่างน้อย 1 หมวด'; return }
    if (p.main_product && !p.products.includes(p.main_product)) { status.textContent = 'หมวดที่ถนัดที่สุดต้องอยู่ในหมวดที่รับ'; return }
-   guard(save, status, async () => { const r = await call('maker_save', {app: row.id, p}); save.textContent = 'บันทึกการแก้ไข'; status.textContent = 'บันทึกแล้ว ลูกค้าจะเห็นเป็น ช่าง F-' + r.no }) }
+   guard(save, status, async () => { if (canShare && p.listed && share.checked) p.public_preview = await thumbnail(d.photo)
+    const r = await call('maker_save', {app: row.id, p}); save.textContent = 'บันทึกการแก้ไข'; status.textContent = 'บันทึกแล้ว ลูกค้าจะเห็นเป็น ช่าง F-' + r.no }) }
  }
 
  // งานจับคู่: ส่งลิงก์ให้ช่างที่ลูกค้าเลือก และจัดหาช่างสำรอง

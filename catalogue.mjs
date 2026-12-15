@@ -9,14 +9,15 @@ const categories = [
 ]
 const services = ['โรงงาน OEM','ช่างเย็บตามบ้าน','แพตเทิร์น','ปัก/สกรีน','งานผ้า']
 const provinces = ["กรุงเทพมหานคร", "กระบี่", "กาญจนบุรี", "กาฬสินธุ์", "กำแพงเพชร", "ขอนแก่น", "จันทบุรี", "ฉะเชิงเทรา", "ชลบุรี", "ชัยนาท", "ชัยภูมิ", "ชุมพร", "เชียงราย", "เชียงใหม่", "ตรัง", "ตราด", "ตาก", "นครนายก", "นครปฐม", "นครพนม", "นครราชสีมา", "นครศรีธรรมราช", "นครสวรรค์", "นนทบุรี", "นราธิวาส", "น่าน", "บึงกาฬ", "บุรีรัมย์", "ปทุมธานี", "ประจวบคีรีขันธ์", "ปราจีนบุรี", "ปัตตานี", "พระนครศรีอยุธยา", "พะเยา", "พังงา", "พัทลุง", "พิจิตร", "พิษณุโลก", "เพชรบุรี", "เพชรบูรณ์", "แพร่", "ภูเก็ต", "มหาสารคาม", "มุกดาหาร", "แม่ฮ่องสอน", "ยโสธร", "ยะลา", "ร้อยเอ็ด", "ระนอง", "ระยอง", "ราชบุรี", "ลพบุรี", "ลำปาง", "ลำพูน", "เลย", "ศรีสะเกษ", "สกลนคร", "สงขลา", "สตูล", "สมุทรปราการ", "สมุทรสงคราม", "สมุทรสาคร", "สระแก้ว", "สระบุรี", "สิงห์บุรี", "สุโขทัย", "สุพรรณบุรี", "สุราษฎร์ธานี", "สุรินทร์", "หนองคาย", "หนองบัวลำภู", "อ่างทอง", "อำนาจเจริญ", "อุดรธานี", "อุตรดิตถ์", "อุทัยธานี", "อุบลราชธานี"]
-const options = values => values.map(label => `<option>${label}</option>`).join('')
+const options = values => values.map(label => label==='อื่นๆ' ? '<option value="อื่นๆ">อื่น ๆ</option>' : `<option>${label}</option>`).join('')
 const widgets = {
   provinces: options(provinces),
   categories: options(categories.map(([label])=>label)),
   services: options(services),
-  products: categories.map(([label])=>`<label><input type="checkbox" name="products" value="${label}"> ${label}</label>`).join(''),
+  products: categories.map(([label])=>`<label><input type="checkbox" name="products" value="${label}"> ${label==='อื่นๆ'?'อื่น ๆ':label}</label>`).join(''),
   serviceChecks: services.map(label=>`<label><input type="checkbox" name="services" value="${label}"> ${label}</label>`).join(''),
-  popular: categories.map(([label,icon]) => `<button type="button" class="cat" data-category="${label}"><svg aria-hidden="true" viewBox="0 0 64 64" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" fill="#dcefe3">${icon}</svg>${label}</button>`).join('\n')
+  makerCategories: categories.map(([label,icon]) => `<button type="button" data-skill="${label}" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 64 64" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="#e0eddf">${icon}</svg>${label === 'อื่นๆ' ? 'อื่น ๆ' : label}</button>`).join(''),
+  popular: categories.map(([label,icon]) => `<button type="button" class="cat" data-category="${label}"><svg aria-hidden="true" viewBox="0 0 64 64" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" fill="#dcefe3">${icon}</svg>${label==='อื่นๆ'?'อื่น ๆ':label}</button>`).join('\n')
 }
 export function catalogue(html) {
   return html.replace(/<!--catalogue:(\w+)-->/g, (_,name) => {

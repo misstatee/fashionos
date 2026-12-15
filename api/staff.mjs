@@ -92,7 +92,8 @@ export default async function staff(req,res) {
       if(raw)cookie(res)
       return send(200,login(nonce))
     }
-    if(Number(req.headers['content-length'])>8192)return deny(413)
+    const previewUpload=isJson && sid && req.body?.match?.op==='maker_save'
+    if(Number(req.headers['content-length'])>(previewUpload?40960:8192))return deny(413)
     if(isJson){
       if(!sid)return deny(401)
       if(req.body?.match){
