@@ -9,6 +9,7 @@ const rpc = (name, args) => readJSON('__SUPABASE_URL__/rest/v1/rpc/' + name, {
  method:'POST', headers:{apikey:'__PUBLIC_KEY__','Content-Type':'application/json'},
  body:JSON.stringify(args), cache:'no-store'
 })
+export const marketOrder = () => rpc('fillshion_market_order_v1', {})
 export async function directory() {
  const [staff, members] = await Promise.all([rpc('fillshion_areas_v1', {}), rpc('fos_directory', {})])
  return [
