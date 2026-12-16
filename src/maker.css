@@ -65,7 +65,7 @@
 .md-summary h3{font-size:21px;margin:0}
 .md-summary a{margin-left:auto;text-decoration:underline;font-weight:500}
 .md-summary select{flex:none;max-width:100%;padding:8px 16px}
-.md-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:12px;max-height:clamp(510px,75vh,780px);overflow:auto;margin-top:14px}
+.md-list{max-height:clamp(510px,75vh,780px);overflow:auto;margin-top:14px}
 #md-detail .md-empty{text-align:left;margin-top:12px}
 .lower.md-kids{display:block;max-width:1480px;width:95%;margin:auto;padding:0}
 .md-kids #kids{padding:16px 5%;justify-content:center;gap:26px}
