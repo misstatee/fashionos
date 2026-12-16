@@ -1,3 +1,4 @@
+import {maker,el} from './makers.js'
 const $=id=>document.getElementById(id), val=id=>$(id).value.trim(), show=(id,v)=>$(id).textContent=typeof v==='string'?v:JSON.stringify(v,null,2)
 let token='',list=[],reviewed=''
 const labels='ชื่อร้าน|ประเภทผู้ผลิต|ชื่อผู้ติดต่อ|โทรศัพท์|อีเมล|LINE|จังหวัด|อำเภอ|ตำบล|ส่งต่างจังหวัด|สินค้า|ทำเอง|ส่งต่อ|ขั้นต่ำต่อแบบ|ผลิตต่อวัน|ผลิตต่อเดือน|จำนวนช่าง|เครื่องจักร|ราคาเริ่มต้น|ค่าตัวอย่าง|เวลาทำตัวอย่าง|เวลาผลิต|คิวว่าง|งานด่วน|ปีประสบการณ์|ผลงาน|คำแนะนำตัว'.split('|')
@@ -62,9 +63,11 @@ function render(){
  $('cards').replaceChildren()
  for(const row of list.filter(x=>JSON.stringify(x).toLowerCase().includes(val('filter').toLowerCase()))){
  const card=document.createElement('article'),btn=document.createElement('button'),p=row.profile
- card.innerText=[row.code,row.status==='verified'?'ผ่านการทดลองงานจริง':'ยังไม่ผ่านการทดลองงาน',[p.type,p.district,p.province].filter(Boolean).join(' · '),p.products,p.services,p.summary,p.moq_band?'ขั้นต่ำ '+p.moq_band:''].filter(Boolean).join('\n')
+ maker(card,{...p,code:row.code,member:null})
+ el(card,'small',row.status==='verified'?'ผ่านการทดลองงานจริง':'ยังไม่ผ่านการทดลองงาน')
+ if(p.summary) el(card,'small',p.summary)
  btn.textContent='เลือกผู้ผลิต';btn.onclick=()=>{$('pair').value=row.id;$('pair').closest('details').open=true;show('info','');$('pair').scrollIntoView()}
- card.append(document.createElement('br'),btn);$('cards').append(card)
+ card.append(btn);$('cards').append(card)
  }
  if(!$('cards').children.length)show('cards','ยังไม่มีผู้ผลิตที่แสดงได้ตามเงื่อนไข')
 }

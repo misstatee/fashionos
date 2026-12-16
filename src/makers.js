@@ -1,3 +1,4 @@
+import {illustration} from './atelier.js'
 // Public projections only. Never load application payloads or staff records here.
 export async function readJSON(path, options = {}) {
  const response = await fetch(path, {signal: AbortSignal.timeout(14000), ...options})
@@ -32,28 +33,44 @@ export function el(parent, tag, text, cls) {
  parent.append(node)
  return node
 }
-export function maker(parent, m) {
- if (m.photo?.startsWith('data:image/jpeg;base64,/9j/')) {
-  const img = el(parent,'img')
-  Object.assign(img,{src:m.photo, alt:'ตัวอย่างผลงาน ' + m.code, loading:'lazy', width:80, height:80})
+const queues = new Map([
+ ['open',['green','พร้อมรับงานทันที']],
+ ['limited',['yellow','รับงานได้บางส่วน']],
+ ['advance',['yellow','รับจองคิวล่วงหน้า']],
+ ['full',['red','คิวเต็ม']],
+ ['stopped',['red','หยุดรับงานชั่วคราว']]
+])
+const icons = [
+ 'M4 10a8 8 0 1 1 16 0q0 5-8 12Q4 15 4 10ZM9 10a3 3 0 1 0 6 0 3 3 0 1 0-6 0',
+ 'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M12 7v5l4 2',
+ 'M8 4q4 6 8 0l6 4-3 5-2-1v9H7v-9l-2 1-3-5Z',
+ 'M3 7l9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5M12 12v10M8 5l9 5',
+ 'M3 3v18h18M8 16v-5m5 5V5m5 11V8'
+]
+const missing='ยังไม่ระบุ'
+export function maker(parent,m) {
+ parent.classList.add('supplier-card')
+ const work=[...new Set([m.main,m.products,m.services].flat().filter(Boolean).map(label))]
+ const art=el(parent,'div',null,'sc-art')
+ art.innerHTML=illustration(work[0] || '')
+ el(art,'span','ภาพประกอบ')
+ const rows=el(parent,'dl')
+ function row(i,title,value,extra) {
+  const line=el(rows,'div')
+  const key=el(line,'dt')
+  key.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[i]}"/></svg>`
+  key.append(title)
+  const data=el(line,'dd',value || missing)
+  if(extra) el(data,'small',extra)
+  return data
  }
- else {
-  const icon=document.createElementNS('http://www.w3.org/2000/svg','svg')
-  icon.setAttribute('viewBox','0 0 64 64');icon.setAttribute('width','62');icon.setAttribute('aria-hidden','true')
-  const path=document.createElementNS(icon.namespaceURI,'path')
-  const kind=m.main||m.products[0]||m.services[0]||''
-  path.setAttribute('d',/เด็ก/.test(kind)?'M22 10Q32 21 42 10L55 20 49 30 44 27V44L37 54H27L20 44V27L15 30 9 20Z':/ออกกำลัง|ว่าย/.test(kind)?'M20 9H26Q32 31 38 9H44L42 27 49 54H15L22 27Z':/ผ้า|เสื้อ/.test(kind)?'M22 10Q32 24 42 10L58 20 51 32 45 29V54H19V29L13 32 6 20Z':'M11 11H53V53H11ZM19 19H45V45H19Z')
-  path.setAttribute('fill','#ed93ad');path.setAttribute('stroke','#07543f');path.setAttribute('stroke-width','2')
-  icon.append(path);parent.append(icon);el(parent,'small','ภาพประกอบ · '+kind).style.display='block'
- }
- if(m.private)el(parent,'p','ไม่เปิดเผยผลงานลูกค้า')
- el(parent,'strong',[m.code, m.district, m.type].filter(Boolean).join(' · '))
- const work = [...new Set([m.main, ...m.products, ...m.services].filter(Boolean))]
- el(parent,'p','ถนัด ' + (work.map(label).join(' · ') || 'ยังไม่ระบุ'))
- const moq = m.moq ? num(m.moq) : m.moq_band
- el(parent,'p','ขั้นต่ำ (MOQ) ' + (moq ? moq + ' ตัวต่อแบบ' : 'ยังไม่ระบุ') + (m.max ? ' · สูงสุด ' + num(m.max) + ' ตัวต่อแบบ' : ''))
- el(parent,'p','กำลังผลิตต่อเดือน ' + (m.monthly ? num(m.monthly) + ' ตัว' : 'ยังไม่ระบุ'))
- el(parent,'p','คิวงาน ' + ({open:'พร้อมรับงานทันที',limited:'รับงานได้บางส่วน',advance:'รับจองคิวล่วงหน้า',stopped:'หยุดรับงานชั่วคราว',full:'คิวเต็ม'}[m.queue] || 'ยังไม่ระบุ'))
+ row(0,'รหัสผู้ผลิต / พื้นที่',m.code,[m.district,m.province].filter(Boolean).join(' · ') || missing)
+ const [tone,status]=queues.get(m.queue) || ['gray',missing]
+ row(1,'คิวงาน',status).dataset.tone=tone
+ row(2,'งานที่ถนัด',work.join(' · '),m.type)
+ const min=m.moq ? num(m.moq) : m.moq_band
+ row(3,'ขั้นต่ำ (MOQ)',min && min+' ตัวต่อแบบ',m.max && 'สูงสุด '+num(m.max)+' ตัวต่อแบบ')
+ row(4,'กำลังผลิตต่อเดือน',m.monthly && num(m.monthly)+' ตัว')
  if (m.member) el(parent,'a','ดูรายละเอียดผ่านระบบสมาชิก').href = '/members.html?supplier=' + encodeURIComponent(m.member) + '#auth'
 }
 export const recruiting = 'กำลังเปิดรับผู้ผลิตในพื้นที่นี้'

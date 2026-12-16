@@ -1,7 +1,7 @@
 <!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>สมาชิก | {{brand}}</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:970px;padding:20px;background:#f6f5ef;color:#143d35;font:16px/1.65 system-ui}nav{display:flex;align-items:center;justify-content:space-between}a{color:#076355}section,details,article{background:white;border:1px solid #dfebe5;border-radius:18px;padding:20px;margin:14px 0}h1{font-size:clamp(25px,5vw,40px);margin-bottom:0}h2{margin-top:0}input,textarea,select,button{font:inherit;border:1px solid #b4cdc5;padding:10px;border-radius:10px;width:100%;margin:4px 0 10px}button{background:#086657;color:white;width:auto;padding:10px 18px;cursor:pointer}button:hover{background:#124236}input[type=checkbox]{width:auto}summary{font-weight:700;cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}#msg{position:sticky;top:6px;background:#ffe7cd;color:#613209;border-radius:10px;padding:10px;z-index:1}#msg:empty{display:none}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}article{margin:0;background:#eff7f3;overflow-wrap:anywhere}small{color:#52675d}label{display:block}textarea{min-height:110px}
-</style>
+</style><link rel="stylesheet" href="/supplier-card.css">
 <nav><a href="/"><img src="/fillshion-logo.svg" width="128" style="display:block" alt="{{brand}}"></a><a href="/directory.html">ค้นหาผู้ผลิต</a></nav>
 <h1>ค้นหาช่างและโรงงาน</h1><p>เลือกจากความถนัดและพื้นที่ ข้อมูลติดต่อเปิดให้เฉพาะคู่ที่ได้รับสิทธิ์</p>
 <div role="status" id="msg"></div>
@@ -34,4 +34,4 @@
 <select id="purpose"><option value="publish_profile">เผยแพร่ข้อมูลธุรกิจ</option><option value="share_contact">เปิดช่องทางติดต่อเมื่อปลดล็อก</option><option value="share_address">เปิดตำบลเมื่อปลดล็อก</option><option value="featured">แนะนำในหน้าแรก</option><option value="claim_profile">ยืนยันเจ้าของ</option><option value="testimonial">ใช้เป็นกรณีศึกษา</option></select>
 <input id="channel" value="เว็บไซต์" aria-label="ช่องทาง"><textarea id="proof" placeholder="ข้อความยืนยันหรือหลักฐานจาก LINE พร้อมวันที่"></textarea>
 <button data-op="consent">ให้ความยินยอม</button> <button data-op="withdraw">ถอนความยินยอม</button> <button data-op="hide">ซ่อนโปรไฟล์</button> <button data-op="pause">พักรับงาน</button> <button data-op="resume">เปิดรับงาน</button></details>
-<script>const base='__SUPABASE_URL__',key='__PUBLIC_KEY__'</script><script src="auth-sdk.js"></script><script src="members.js"></script></html>
+<script>const base='__SUPABASE_URL__',key='__PUBLIC_KEY__'</script><script src="auth-sdk.js"></script><script type="module" src="members.js"></script></html>

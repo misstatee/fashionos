@@ -70,7 +70,7 @@ li b{margin:0}
 li:not(:last-child):after{display:block;left:17px;top:calc(50% + 20px);height:calc(100% - 30px);border:0;border-left:2px dashed #71988c}
 section,.pair aside,#faq{margin:30px 0}
 }
-</style>
+</style><link rel="stylesheet" href="/supplier-card.css">
 <header><a href="/"><img src="/fillshion-logo.svg" alt="{{brand}}"></a><nav><a href="/brand.html">เจ้าของแบรนด์</a><a href="/supplier.html">ช่างและโรงงาน</a><a href="/guide.html">คู่มือ</a></nav><a class="queue" href="/maker.html">ดูคิวงานของฉัน →</a></header>
 <main>
 <div class="hero"><div>
@@ -105,6 +105,10 @@ section,.pair aside,#faq{margin:30px 0}
 <section class="steps"><h2>จากโปรไฟล์ถึงการรับงาน</h2>
 <ol><li><b>1</b>สร้างโปรไฟล์ ระบุงานที่ถนัดและจำนวนที่รับได้</li><li><b>2</b>ทีมงานตรวจสอบและอนุมัติข้อมูล</li><li><b>3</b>ลูกค้าค้นหาผู้ผลิตที่ตรงกับงาน</li><li><b>4</b>ทีมงานส่งรายละเอียดให้คุณพิจารณา</li></ol>
 <p>คุณเลือกปฏิเสธงานได้ทุกครั้ง การสมัครนี้เป็นการรับงานผลิต ไม่ใช่การสมัครเป็นพนักงาน</p></section>
-<div class="pair"><article id="example"><small>ตัวอย่างโปรไฟล์ผู้ผลิต · ข้อมูลสมมติ</small><h2>F-DEMO · เขตบางแค กรุงเทพมหานคร</h2>งานถนัด เสื้อผ้าเด็กและเสื้อยืดผ้าฝ้าย<br>ประสบการณ์ 8 ปี · ทีม 4 คน<p>กำลังผลิต 40 ตัวต่อวัน · 800 ตัวต่อเดือน<br>ขั้นต่ำ 20 ตัวต่อแบบ · รับทำตัวอย่าง</p>รับจองคิวล่วงหน้า · ไม่เปิดเผยผลงานลูกค้า</article>
+<div class="pair"><article id="example"><small>ตัวอย่างโปรไฟล์ผู้ผลิต · ข้อมูลสมมติ</small><div id="sample-card"></div><p>ประสบการณ์ 8 ปี · ทีม 4 คน · 40 ตัวต่อวัน · รับทำตัวอย่าง · ไม่เปิดเผยผลงานลูกค้า</p>
+<script type="module">
+import {maker} from './makers.js'
+maker(document.querySelector('#sample-card'),{code:'F-DEMO',district:'เขตบางแค',province:'กรุงเทพมหานคร',products:['เสื้อผ้าเด็ก','เสื้อยืดผ้าฝ้าย'],moq:20,monthly:800,queue:'advance'})
+</script></article>
 <aside><h2>พิสูจน์ฝีมือได้ โดยไม่ต้องเปิดเผยความลับของลูกค้า</h2>เราเข้าใจว่าผู้ผลิตหลายรายมีข้อตกลงรักษาความลับกับเจ้าของแบรนด์ คุณสามารถสร้างโปรไฟล์ได้โดยไม่จำเป็นต้องเปิดเผยภาพผลงานของลูกค้า</aside></div>
 <section id="faq"><h2>คำถามที่พบบ่อย</h2><details name="faq"><summary>Fillshion คืออะไร</summary><p>แพลตฟอร์มค้นหาผู้ผลิตและจับคู่งานผลิตเสื้อผ้าทั่วไทย เราประสานงานระหว่างเจ้าของแบรนด์กับผู้ผลิต ไม่ใช่การรับสมัครพนักงาน</p></details><details name="faq"><summary>สมัครแล้วมีงานส่งให้ทันทีไหม</summary><p>ไม่มีการรับประกันงาน เมื่อมีความต้องการตรงกับความถนัดและคิวของคุณ ทีมงานจะติดต่อให้พิจารณา</p></details><details name="faq"><summary>มีจักรตัวเดียวสมัครได้ไหม</summary><p>ได้ ระบุงานที่ถนัดและจำนวนที่ทำได้จริง แม้ทำงานที่บ้านคนเดียว</p></details><details name="faq"><summary>ไม่มีภาพผลงานสมัครได้ไหม</summary><p>ได้ เลือก “ยังไม่มีภาพผลงาน” แล้วแจ้งวิธีที่สะดวกแสดงทักษะ</p></details><details name="faq"><summary>ติดข้อตกลงรักษาความลับสมัครได้ไหม</summary><p>ได้ เลือกไม่เปิดเผยผลงาน และใช้เศษผ้าทดลองเย็บหรือทำตัวอย่างใหม่แทน</p></details><details name="faq"><summary>ตอนนี้คิวเต็มสมัครได้ไหม</summary><p>ได้ เลือกคิวเต็ม หรือรับจองคิวล่วงหน้า แล้วแจ้งวันที่สะดวกหากทราบ</p></details><details name="faq"><summary>จำเป็นต้องรับทุกงานหรือไม่</summary><p>ไม่จำเป็น คุณตกลงราคาและปฏิเสธงานได้ทุกครั้ง</p></details><details name="faq"><summary>ลูกค้าจะเห็นเบอร์โทรและ LINE หรือไม่</summary><p>หน้าค้นหาไม่แสดงเบอร์โทรหรือ LINE ทีมงานเป็นผู้ประสานรายละเอียด</p></details><details name="faq"><summary>มีค่าใช้จ่ายอะไรบ้าง</summary><p>เปิดให้ผู้ผลิต 100 รายแรกสร้างโปรไฟล์ฟรี สอบถามทีมงานเรื่องค่าใช้จ่ายอื่นก่อนตกลงรับงาน</p></details></section><a class="btn" href="/apply.html">สร้างโปรไฟล์ผู้ผลิตฟรี</a></main><footer>{{brand}} · {{tagline}} <a href="/account.html">ติดตามเรื่องและข้อมูลส่วนบุคคล</a></footer></html>
