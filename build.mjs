@@ -11,7 +11,7 @@ function clips(html) {
  return html.replace(/<!--clip:(spread|cut|stitch|finished)-->/g, (_,name) => {
   // Only add approved, compressed local media. Posters remain visible on network errors.
   if(!assets.includes(name+'.mp4'))return ''
-  return `<video data-src="/${name}.mp4" playsinline muted loop preload="none" aria-label="${name}"></video><button type="button">เล่น</button>`
+  return `<video poster="/${name}.webp" data-src="/${name}.mp4" playsinline muted loop preload="none" aria-label="${name}"></video><button type="button">เล่น</button>`
  })
 }
 for(const file of assets){

@@ -2,11 +2,14 @@ for (const video of document.querySelectorAll('.craft-card video')) {
   const card = video.closest('.craft-card')
   const button = card.querySelector('button')
   const stage = card.querySelector('h3').textContent
+  video.setAttribute('aria-label',stage)
+  button.textContent = ''
   let visible = false
   let paused = matchMedia('(prefers-reduced-motion: reduce)').matches
   function update() {
     const title = video.paused ? 'เล่น' : 'หยุด'
-    button.textContent = title
+    button.classList.toggle('playing',!video.paused)
+    button.title = title+'วิดีโอ'
     button.setAttribute('aria-label', title+'วิดีโอ '+stage)
   }
   function sync() {
@@ -18,10 +21,10 @@ for (const video of document.querySelectorAll('.craft-card video')) {
     video.muted = true
     video.play().catch(update)
   }
-  video.onplaying = () => { card.classList.add('started'); update() }
+  video.onplaying = update
   video.onpause = update
   video.onerror = () => {
-    card.classList.remove('started')
+    video.hidden = true
     button.hidden = true
   }
   button.onclick = () => { paused = !video.paused; sync() }
