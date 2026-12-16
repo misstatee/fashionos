@@ -15,7 +15,7 @@ function frame(nonce,logout=false){
 @media(max-width:520px){header{padding:10px 4%}header img{width:96px}#logout button{padding:8px}header small{display:none}}
 </style>
 <header><a href="/"><img src="/fillshion-logo.svg" alt="Fillshion"></a><small>สำหรับทีมงาน</small>
-${logout?'<form id="logout" action="/api/staff" method="post"><input type="hidden" name="action" value="logout"><button>ออกจากระบบ</button></form>':''}</header>`
+${logout?'<form id="logout" action="/api/staff" method="post"><input type="hidden" name="action" value="logout"><button>ออกจากระบบ</button></form>':''}</header><nav style="display:flex;flex-wrap:wrap;gap:14px;padding:12px 5%"><a href="/">หน้าแรก</a><a href="/directory.html">ค้นหาผู้ผลิต</a><a href="/supplier.html">สำหรับผู้ผลิต</a><a href="/brand.html">สำหรับเจ้าของแบรนด์</a><a href="/supplier.html#faq">คำถามที่พบบ่อย</a></nav>`
 }
 
 export function login(nonce,notice='',disabled=false){
@@ -89,6 +89,15 @@ async function show(ticket=null){
    if(v===undefined)continue
    add(dl,'dt',k);add(dl,'dd',v)
  }
+ if(!match && d.ready){
+ const names={"years": "ประสบการณ์ (ปี)", "team": "จำนวนช่าง (คน)", "machines": "ประเภทเครื่องจักร · เลือกได้หลายข้อ", "fabrics": "ประเภทผ้าที่ถนัด · เลือกได้หลายข้อ", "samples": "รับทำตัวอย่างหรือไม่", "materials": "จัดหาวัตถุดิบได้หรือไม่", "urgent": "รับงานเร่งด่วนหรือไม่", "remote": "รับงานต่างจังหวัดหรือไม่", "queue_state": "สถานะคิวงาน", "extra": "จำนวนที่รับเพิ่มได้ (ตัว)", "per_day": "กำลังผลิตต่อวัน (ตัว)", "monthly_capacity": "กำลังผลิตต่อเดือน (ตัว)", "visibility": "คุณสะดวกแสดงผลงานในรูปแบบใด", "proof": "สามารถแสดงทักษะด้วยวิธีอื่นได้หรือไม่", "available_from": "วันที่พร้อมเริ่มงาน"}
+ for(const [key,title] of Object.entries(names)){
+ let value=d.ready[key]
+ if(key==='visibility')value={"public": "อนุญาตให้แสดงภาพผลงานบนโปรไฟล์", "staff": "ให้เฉพาะทีมงาน Fillshion ตรวจสอบ", "nda": "ไม่สามารถเปิดเผยได้เนื่องจากข้อตกลงกับลูกค้า", "none": "ยังไม่มีภาพผลงาน", "later": "ต้องการเพิ่มเติมภายหลัง"}[value]
+ if(key==='queue_state')value={"open": "พร้อมรับงานทันที", "limited": "รับงานได้บางส่วน", "advance": "รับจองคิวล่วงหน้า", "full": "คิวเต็ม", "stopped": "หยุดรับงานชั่วคราว"}[value]
+ add(dl,'dt',title);add(dl,'dd',String(value||'')||'—')
+ }}
+ if(d.photoMissing)add(box,'p','ไม่สามารถโหลดรูปส่วนตัว กรุณาลองอีกครั้ง')
  const photos=match&&Array.isArray(d.photos)?d.photos.slice(0,5).map(x=>'data:image/jpeg;base64,'+x):[d.photo]
  for(const [i,url] of photos.entries()){
    if(typeof url!=='string'||!url.startsWith('data:image/jpeg;base64,/9j/'))continue

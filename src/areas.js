@@ -29,14 +29,14 @@ import {directory, readJSON, matches, maker, recruiting, label} from './makers.j
   root.replaceChildren()
   if (!hits.length) {
    const n = el(root, 'div', null, 'none'); el(n, 'h2', province && !all.some(m=>matches(m,{province,district:field.value})) ? recruiting : 'ยังไม่มีช่างตรงเงื่อนไขนี้'); el(n, 'p', all.length ? 'ลองเลือกทุกจังหวัดหรือทุกหมวด หรือส่งโจทย์ให้ทีมงานช่วยหา' : 'เมื่อทีมงานตรวจช่างแล้ว จำนวนช่างและความถนัดของแต่ละเขตจะขึ้นที่นี่')
-   go(n, 'ทำใบสเปกเสื้อผ้า', '/match.html'); go(n, 'สมัครเป็นช่าง', '/apply.html', 'alt'); return
+   go(n, 'ทำใบสเปกเสื้อผ้า', '/match.html'); go(n, 'สำหรับผู้ผลิต', '/supplier.html', 'alt'); return
   }
   for (const [p, list] of group(hits, 'province')) {
    const ds = group(list, 'district'); el(root, 'h2', p + ' ' + num(list.length) + ' ทีม'); el(root, 'p', 'มีช่างใน ' + num(ds.length) + (p === 'กรุงเทพมหานคร' ? ' เขต' : ' อำเภอ'), 'sum'); const g = el(root, 'div', null, 'areas')
    for (const [d, ms] of ds) {
     const b = el(g, 'details', null, 'area'), s = el(b, 'summary'); el(s, 'h3', d); el(s, 'span', num(ms.length) + ' ทีม', 'n'); el(s, 'span', tally(ms), 'skills'); const more = el(s, 'span', 'ดูแต่ละทีม', 'more'); b.ontoggle = () => { more.textContent = b.open ? 'ซ่อน' : 'ดูแต่ละทีม' }
     if (field.value || ds.length === 1 && province) b.open = true
-    const u = el(b, 'ul'); for (const m of ms) { const li = el(u, 'li'); maker(li,m); el(li, 'small', m.level === 'proven' ? 'ผ่านงานจริงแล้ว' : 'ตรวจผลงานแล้ว ยังไม่เคยผ่านงานจริงกับเรา') }
+    const u = el(b, 'ul'); for (const m of ms) { const li = el(u, 'li'); maker(li,m); el(li, 'small', 'อนุมัติโปรไฟล์แล้ว') }
    }
   }
   const e = el(root, 'p'); go(e, 'ทำใบสเปกแล้วเลือกช่าง', '/match.html')

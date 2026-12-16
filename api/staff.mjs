@@ -111,6 +111,15 @@ export default async function staff(req,res) {
       const data=await gateway({op:source,sid,ticket,term,page},env)
       if(!data.ok){cookie(res);return deny(401)}
       if(!Array.isArray(data.rows))throw Error()
+      if(source==='supplier' && ticket && data.rows[0]?.detail?.ready?.stored===true){
+        const file=await fetch(new URL('/functions/v1/maker-intake',env.SUPABASE_URL),{
+          method:'POST',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(10000),
+          headers:{apikey:env.SUPABASE_PUBLISHABLE_KEY,'Content-Type':'application/json','x-staff-gateway':env.STAFF_GATEWAY_TOKEN},
+          body:JSON.stringify({p:{sid,ticket}})
+        })
+        if(file.ok)data.rows[0].detail.photo=(await file.json()).photo
+        else data.rows[0].detail.photoMissing=true
+      }
       return send(200,JSON.stringify(data.rows),'application/json')
     }
     if(req.headers['content-type']?.split(';')[0].trim()!=='application/x-www-form-urlencoded')return deny(415)

@@ -30,15 +30,15 @@
  async function maker(box, row, call) {
   const sec = el(box, 'section', null, 'fm'), d = row.detail || {}
   el(sec, 'h3', 'เพิ่มเข้ารายชื่อจับคู่')
-  el(sec, 'p', 'กรอกหลังคุยกับช่างและดูผลงานแล้ว ลูกค้าจะเห็นเฉพาะรหัส จังหวัด และข้อมูลการผลิต ไม่เห็นชื่อร้านหรือเบอร์')
+  el(sec, 'p', 'ตรวจข้อมูลกับผู้ผลิตก่อนอนุมัติ ไม่จำเป็นต้องมีรูปผลงาน ลูกค้าจะเห็นเฉพาะรหัส จังหวัด และข้อมูลการผลิต ไม่เห็นชื่อร้านหรือเบอร์')
   const status0 = el(sec, 'p', 'กำลังโหลด…'); status0.setAttribute('role', 'status')
   let m; try { m = await call('maker', {app: row.id}) } catch { status0.textContent = 'โหลดข้อมูลจับคู่ไม่ได้'; return }
   status0.remove()
   const canList = m?.listing_allowed === true, canShare = canList && m?.photo_allowed === true && !!d.photo
-  const known = !!m?.application; if (!known) m = {products: (m?.suggested || []).filter(x => CATS.includes(x)), province: row.province || d.province, district: m?.district || d.district, listed: m?.listed, available_from: /เริ่มรับงานได้: [^\n]*\((20\d\d-\d\d-\d\d)\)\s*$/.exec(d.skill || '')?.[1], moq: /^[1-9][0-9]{0,6}$/.test(d.moq) ? d.moq : ''}
+  const known = !!m?.application; if (!known) m = {products: (m?.suggested || []).filter(x => CATS.includes(x)), province: row.province || d.province, district: m?.district || d.district, listed: false, queue_state:d.ready?.queue_state, per_day:Number(d.ready?.per_day)||null, monthly_capacity:Number(d.ready?.monthly_capacity)||null, available_from: /เริ่มรับงานได้: [^\n]*\((20\d\d-\d\d-\d\d)\)\s*$/.exec(d.skill || '')?.[1], moq: /^[1-9][0-9]{0,6}$/.test(d.moq) ? d.moq : ''}
   const form = el(sec, 'form'); form.style.cssText = 'all:unset;display:block'
   const level = field(form, 'ระดับการตรวจ', 'level', '', {tag: 'select'})
-  for (const [v, t] of [['reviewed', 'ตรวจผลงานแล้ว'], ['proven', 'ผ่านงานจริงกับเราแล้ว']]) { const o = el(level, 'option', t); o.value = v }
+  for (const [v, t] of [['reviewed', 'ตรวจข้อมูลโปรไฟล์แล้ว'], ['proven', 'ผ่านงานจริงกับเราแล้ว']]) { const o = el(level, 'option', t); o.value = v }
   level.value = m.level || 'reviewed'
   el(form, 'div', 'หมวดที่รับ'); const cats = el(form, 'div', null, 'fm-checks')
   for (const c of CATS) check(cats, c, 'products', m.products.includes(c), c)
@@ -53,20 +53,22 @@
   field(two, 'เริ่มรับงานได้วันที่', 'available_from', m.available_from, {type: 'date'})
   field(two, 'กำลังผลิตต่อเดือน (ตัว) ตามที่ช่างแจ้ง', 'monthly_capacity', m.monthly_capacity, {type:'number', min:1, max:9999999})
   const queue = field(two, 'สถานะคิวที่ช่างยืนยัน', 'queue_state', '', {tag:'select'})
-  for (const [value, label] of [['','ไม่ระบุ'],['open','รับงานได้'],['limited','คิวใกล้เต็ม'],['full','คิวเต็ม']]) el(queue,'option',label).value = value
+  for (const [value, label] of [['','ไม่ระบุ'],['open','พร้อมรับงานทันที'],['limited','รับงานได้บางส่วน'],['advance','รับจองคิวล่วงหน้า'],['stopped','หยุดรับงานชั่วคราว'],['full','คิวเต็ม']]) el(queue,'option',label).value = value
   queue.value = m.queue_state || ''
   const flags = el(form, 'div', null, 'fm-checks')
-  check(flags, 'ลูกค้าเก่ายืนยันแล้ว', 'reference_ok', m.reference_ok); check(flags, 'พักรับงาน', 'paused', m.paused); const listing = check(flags, canList ? 'อนุมัติแสดงในแผนที่และหน้าค้นหา' : 'ไม่มีความยินยอมให้เผยแพร่', 'listed', canList && m.listed)
+  check(flags, 'ลูกค้าเก่ายืนยันแล้ว', 'reference_ok', m.reference_ok); check(flags, 'พักรับงาน', 'paused', m.paused); const listing = check(flags, canList ? 'อนุมัติแสดงในแผนที่และหน้าค้นหา' : 'ไม่มีความยินยอมให้เผยแพร่', 'listed', canList && m.listed && m.publication_approved)
   listing.disabled = !canList
+  const verification={"identity": "ตรวจสอบตัวตน", "site": "ตรวจสอบสถานที่ผลิต", "skill": "ทดสอบฝีมือ", "nda": "ยอมรับข้อตกลงรักษาความลับ"}
+  for(const [key,title] of Object.entries(verification))check(flags,title,'verify_'+key,m.checks?.[key]===true)
   const share = check(flags, canShare ? 'ตรวจรูปแล้ว ไม่มีข้อมูลส่วนตัวหรือช่องทางติดต่อ อนุมัติให้แสดงรูป' : 'ไม่มีรูปที่อนุญาตให้เผยแพร่', 'share_photo', !!m.public_preview && canShare)
   listing.onchange = () => { share.disabled = !canShare || !listing.checked; if (share.disabled) share.checked = false }
   listing.onchange()
   const save = el(form, 'button', known ? 'บันทึกการแก้ไข' : 'เพิ่มเข้ารายชื่อจับคู่'), status = el(form, 'p'); status.setAttribute('role', 'status')
-  form.onsubmit = e => { e.preventDefault(); const f = new FormData(form), p = Object.fromEntries(f); p.products = f.getAll('products'); p.reference_ok = f.has('reference_ok'); p.paused = f.has('paused'); p.listed = f.has('listed')
+  form.onsubmit = e => { e.preventDefault(); const f = new FormData(form), p = Object.fromEntries(f); p.products = f.getAll('products'); p.reference_ok = f.has('reference_ok'); p.paused = f.has('paused'); p.listed = f.has('listed'); p.checks=Object.fromEntries(Object.keys(verification).map(k=>[k,f.has('verify_'+k)]))
    if (!p.products.length) { status.textContent = 'เลือกหมวดที่รับอย่างน้อย 1 หมวด'; return }
    if (p.main_product && !p.products.includes(p.main_product)) { status.textContent = 'หมวดที่ถนัดที่สุดต้องอยู่ในหมวดที่รับ'; return }
    guard(save, status, async () => { if (canShare && p.listed && share.checked) p.public_preview = await thumbnail(d.photo)
-    const r = await call('maker_save', {app: row.id, p}); save.textContent = 'บันทึกการแก้ไข'; status.textContent = 'บันทึกแล้ว ลูกค้าจะเห็นเป็น ช่าง F-' + r.no }) }
+    const r = await call('maker_save', {app: row.id, p}); save.textContent = 'บันทึกการแก้ไข'; status.textContent = !p.listed||p.paused?'บันทึกแล้ว ยังไม่เผยแพร่':'บันทึกแล้ว ลูกค้าจะเห็นเป็น ช่าง F-' + r.no }) }
  }
 
  // งานจับคู่: ส่งลิงก์ให้ช่างที่ลูกค้าเลือก และจัดหาช่างสำรอง

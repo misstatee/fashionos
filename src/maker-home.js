@@ -25,7 +25,7 @@
   const status = line(card)
   const buttons = []
   let busy = false
-  for (const [value, name] of [['open','เปิดรับงาน'],['pause','ปิดรับงาน'],['limited','คิวใกล้เต็ม']]) {
+  for (const [value, name] of [['open','เปิดรับงาน'],['advance','รับจองคิวล่วงหน้า'],['full','คิวเต็ม'],['stopped','หยุดรับงานชั่วคราว'],['limited','คิวใกล้เต็ม']]) {
    const button = btn(controls, name, async () => {
     if (busy || button.getAttribute('aria-pressed') === 'true') return
     busy = true
@@ -46,10 +46,10 @@
    const p = v.profile
    card.hidden = !p
    if (!p) return
-   const state = p.paused || p.queue_state === 'full' ? 'pause' : p.queue_state
+   const state = p.paused ? 'stopped' : p.queue_state
    card.dataset.state = state || 'unknown'
-   title.textContent = {open:'พร้อมรับงาน',pause:'ยังไม่พร้อมรับงาน',limited:'พร้อมรับงาน · คิวใกล้เต็ม'}[state] || 'ยังไม่ระบุความพร้อม'
-   dot.textContent = state === 'pause' ? '−' : state ? '✓' : '?'
+   title.textContent = {advance:'รับจองคิวล่วงหน้า',full:'คิวเต็ม',stopped:'หยุดรับงานชั่วคราว',open:'พร้อมรับงาน',pause:'ยังไม่พร้อมรับงาน',limited:'พร้อมรับงาน · คิวใกล้เต็ม'}[state] || 'ยังไม่ระบุความพร้อม'
+   dot.textContent = ['full','stopped'].includes(state) ? '−' : state ? '✓' : '?'
    for (const b of buttons) b.setAttribute('aria-pressed', b.className === state)
   }
  }
