@@ -1,11 +1,110 @@
-<!doctype html><html lang="th"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>สำหรับผู้ผลิต | {{brand}}</title><meta name="description" content="เครือข่ายช่างเย็บ ร้านตัดเย็บ และโรงงานทั่วไทย ลงทะเบียนฟรี ส่งความต้องการผลิตผ่านทีมงาน {{brand}}"><meta property="og:image" content="__SITE_URL__/workshop.webp"><style>*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#173f38;font:16px/1.6 system-ui}main{margin:auto;max-width:640px;padding:24px 16px}a{color:#086657;font-weight:bold}h1{margin:24px 0 0;font-size:30px}form,article{background:white;padding:22px;border-radius:22px;margin-top:20px}label{display:block;margin-bottom:16px;font-weight:600}input,select,textarea,button{display:block;width:100%;padding:12px;border:1px solid #b7ccc4;border-radius:10px;font:inherit;margin-top:5px;background:white;color:inherit}button{background:#075f50;color:white;font-weight:bold;cursor:pointer}small{display:block;color:#49655e}input[type=checkbox]{display:inline;width:20px;height:20px;vertical-align:middle}button:disabled{opacity:.5}img{max-width:100%}#msg{color:#993618}article{overflow-wrap:anywhere}</style><style>body{background:#faf9f5}header,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px max(5%,calc((100% - 1120px)/2));background:white}header img{width:150px;display:block}nav{display:flex;gap:18px;flex-wrap:wrap}a{text-decoration:none}a:hover{text-decoration:underline}main{max-width:790px;min-height:75vh}h1{line-height:1.3;margin:14px 0}small{font-size:15px;font-weight:400}.hero{display:grid;grid-template-columns:1.15fr 1fr;background:#e6f0e9;border-radius:24px;overflow:hidden}.hero section{padding:clamp(22px,4vw,58px)}.hero h1{font-size:clamp(30px,3.3vw,46px)}.hero img{width:100%;height:100%;object-fit:cover}.btn,.alt{display:inline-block;padding:13px 18px;border-radius:12px;background:#075f50;color:white;margin:6px 6px 0 0}.alt{background:white;color:#075f50}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px;margin:18px 0 32px}.grid a{background:white;border:1px solid #dee6de;border-radius:17px;padding:21px}.grid small{margin-top:7px}h2{margin-top:32px}form,article{border:1px solid #dee6de}output{font-weight:bold;display:block;padding:12px 0}footer{margin-top:30px}textarea{min-height:94px} @media(max-width:700px){.hero{display:block}.hero img{height:200px;display:block;object-position:center 30%}nav{font-size:14px;gap:12px}header img{width:120px}header{gap:8px}form{padding:16px}}@media print{header,footer,button,nav,.grid{display:none}textarea{height:160px}}</style><header><a href="/"><img src="/fillshion-logo.svg" alt="{{brand}}"></a><nav><a href="/brand.html">เจ้าของแบรนด์</a><a href="/supplier.html">ช่างและโรงงาน</a><a href="/guide.html">คู่มือ</a></nav></header><main><style>main{max-width:960px}main section{margin:42px 0}main .grid article{margin:0}main article b{display:block;font-size:24px;color:#07543f}main details{border-bottom:1px solid #b7ccc4;padding:15px 0}main summary{font-weight:600;cursor:pointer}main .btn{margin:6px 12px 8px 0}#example{border-top:5px solid #ed93ad}main h1{font-size:clamp(30px,5vw,46px);line-height:1.35}</style>
-<a href="/maker.html">มีโปรไฟล์แล้ว ดูคิวงานของฉัน →</a>
-<h1>ฝีมือของคุณ ควรมีคนค้นพบ</h1>
-<p>ไม่ว่าคุณจะมีจักรเพียงหนึ่งตัว เป็นทีมช่างในชุมชน หรือเป็นโรงงานผลิตเสื้อผ้า Fillshion เปิดโอกาสให้คุณนำเสนอความถนัดและเพิ่มช่องทางรับงานได้จากทุกจังหวัดทั่วประเทศ</p>
-<a class="btn" href="/apply.html">สร้างโปรไฟล์ผู้ผลิตฟรี</a><a href="#example">ดูตัวอย่างโปรไฟล์</a>
-<small>เปิดให้ผู้ผลิต 100 รายแรกสร้างโปรไฟล์ฟรี<br>ไม่มีข้อผูกมัดและไม่มีการรับประกันว่าจะได้รับงานทันที</small>
+<!doctype html><html lang="th"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>สำหรับผู้ผลิต | {{brand}}</title><meta name="description" content="เครือข่ายช่างเย็บ ร้านตัดเย็บ และโรงงานทั่วไทย ลงทะเบียนฟรี ส่งความต้องการผลิตผ่านทีมงาน {{brand}}"><meta property="og:image" content="__SITE_URL__/workshop.webp"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.7 Prompt,Tahoma,sans-serif;color:#133f36;background:#fffefa}
+a{color:#076452;text-decoration:none;font-weight:500}
+a:hover{text-decoration:underline}
+header,footer,nav,.actions,.grid article{display:flex;align-items:center;gap:16px}
+header,footer{justify-content:space-between;padding:12px max(5%,(100% - 1120px)/2);background:white;border-bottom:1px solid #e2ebe5}
+header img{display:block;width:122px}
+nav{gap:24px}
+.queue,.btn,.outline{display:inline-block;padding:12px 20px;border-radius:12px;border:1px solid #106854}
+.queue{padding:8px 15px}
+.btn{background:#056450;color:white;font-weight:600}
+.btn:hover{background:#123f36}
+main{width:min(1120px,90%);margin:28px auto 60px}
+.hero,.pair{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:22px}
+.hero{background:#edf6ef;border-radius:28px;padding:32px 3% 32px 5%}
+.art{width:100%}
+.tag{font-weight:500;color:#08644f}
+h1,h2,p{margin:0}
+h1{font-size:clamp(36px,4.2vw,58px);line-height:1.23;margin:14px 0}
+h1 span{color:#08735a;box-shadow:inset 0 -.15em #ffcb87}
+.hero p{font-size:18px;max-width:440px;color:#36584f}
+.actions{margin:22px 0 12px;flex-wrap:wrap;gap:10px}
+small{display:block;color:#496359;font-size:14px}
+section{margin:48px 0}
+h2{font-size:clamp(23px,2.3vw,30px);line-height:1.45;margin-bottom:20px}
+.grid,ol{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid article{font-weight:500;padding:15px;background:white;border:1px solid #dae7de;border-radius:18px}
+.grid b,li b{display:grid;place-items:center;border-radius:14px;background:#dff3ea;width:48px;height:48px;flex:none}
+.grid article:nth-child(3n+2) b{background:#ffebde}
+.grid article:nth-child(3n) b{background:#fff2cd}
+.grid svg{width:25px}
+.steps{background:#103f36;color:white;border-radius:24px;padding:32px}
+ol{grid-template-columns:repeat(4,1fr);list-style:none;padding:0;gap:22px}
+li b{color:#123e36;background:#ffda93;border-radius:50%;width:36px;height:36px;margin-bottom:12px}
+li{position:relative}
+li:not(:last-child):after{content:'';position:absolute;top:18px;left:49px;right:-5px;border-top:2px dashed #71988c}
+.steps p{border-top:1px solid #50796e;padding-top:16px;color:#e0eee7}
+#example{background:#fff3e6;border-radius:22px;padding:26px;scroll-margin-top:20px}
+#example h2{font-size:21px;margin:10px 0}
+#example p,details p{margin:12px 0}
+.pair{gap:6%}
+#faq{max-width:790px;margin:48px auto 28px}
+details{border-bottom:1px solid #d5ded8;padding:16px 0}
+summary{cursor:pointer;font-weight:500}
+main>.btn{display:table;margin:auto}
+@media(max-width:950px){
+.grid,ol{grid-template-columns:1fr 1fr}
+li:nth-child(2):after{display:none}
+nav{font-size:14px;gap:10px}
+.hero{grid-template-columns:1.4fr 1fr}
+.actions a{padding:10px}
+}
+@media(max-width:750px){
+header{flex-wrap:wrap;gap:6px}header img{width:94px}
+nav{order:3;width:100%;justify-content:space-between}
+.queue{font-size:14px}
+main{margin-top:16px}
+.hero,.pair{display:block}
+.hero,.steps,#example{padding:22px}
+.art{display:block;max-width:275px;margin:12px auto -10px}
+.hero p{font-size:16px}
+h1{font-size:clamp(29px,8.6vw,38px)}
+.actions a{width:100%;text-align:center}
+.grid,ol{grid-template-columns:1fr;gap:10px}
+.grid article{padding:10px}
+li{display:flex;gap:13px;align-items:center;padding:6px 0}
+li b{margin:0}
+li:not(:last-child):after{display:block;left:17px;top:calc(50% + 20px);height:calc(100% - 30px);border:0;border-left:2px dashed #71988c}
+section,.pair aside,#faq{margin:30px 0}
+}
+</style>
+<header><a href="/"><img src="/fillshion-logo.svg" alt="{{brand}}"></a><nav><a href="/brand.html">เจ้าของแบรนด์</a><a href="/supplier.html">ช่างและโรงงาน</a><a href="/guide.html">คู่มือ</a></nav><a class="queue" href="/maker.html">ดูคิวงานของฉัน →</a></header>
+<main>
+<div class="hero"><div>
+<div class="tag">สำหรับช่างเย็บ ร้านตัดเย็บ และโรงงาน</div>
+<h1>ฝีมือของคุณ<br><span>ควรมีคนค้นพบ</span></h1>
+<p>บอกงานที่ถนัดและคิวที่ว่าง ให้แบรนด์ที่มองหาผู้ผลิตเจอคุณได้ทั่วไทย แม้มีจักรเพียงตัวเดียว</p>
+<div class="actions"><a class="btn" href="/apply.html">สร้างโปรไฟล์ผู้ผลิตฟรี →</a><a class="outline" href="#example">ดูตัวอย่างโปรไฟล์</a></div>
+<small><strong>ฟรีสำหรับ 100 รายแรก</strong> · ไม่มีข้อผูกมัด<br>การสมัครไม่ได้รับประกันว่าจะมีงานทันที</small>
+</div><svg class="art" viewBox="0 0 500 385" aria-hidden="true" fill="none" stroke="#124a40" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="256" cy="195" r="171" fill="#d4e9dd" stroke="none"/>
+<circle cx="256" cy="195" r="159" stroke="white" stroke-dasharray="5 8"/>
+<ellipse cx="250" cy="330" rx="216" ry="12" fill="#bed9ca" stroke="none"/>
+<path d="M43 137Q60 136 61 117Q62 136 79 137Q62 139 61 157Q60 139 43 137M397 61Q411 60 412 44Q413 60 427 61Q413 62 412 78Q411 62 397 61" fill="#ffcb68"/>
+<path d="M158 102V66L302 75V46" stroke-width="2"/>
+<rect x="281" y="52" width="42" height="42" rx="5" fill="#f28d73"/>
+<path d="M288 63l28 6m-28 3 28 6m-28 2 28 6M277 52h50m-50 41h50"/>
+<rect x="369" y="122" width="35" height="69" rx="12" fill="#338776"/>
+<path d="M135 109H360Q389 109 389 138V292H277V203Q277 174 248 174H198V214H122V124Q122 109 135 109" fill="#297965"/>
+<path d="M121 95H344Q373 95 373 124V281H260V197Q260 161 227 161H184V208H107V109Q107 95 121 95Z" fill="#fffdf4"/>
+<path d="M184 96V163M107 182H183M128 209v22h24v-22M140 232v41m19-63v58h-11"/>
+<circle cx="145" cy="137" r="20" fill="#ffc466"/><path d="M145 137l6-12"/>
+<circle cx="318" cy="149" r="32" fill="#dbefdf"/><circle cx="318" cy="149" r="22" fill="#fffdf4"/><path d="M318 149l11-10M287 213h57m-57 12h57m-57 12h57"/>
+<path d="M207 128h48" stroke-width="9" stroke="#e88971"/>
+<rect x="78" y="284" width="320" height="43" rx="10" fill="#237865"/>
+<rect x="76" y="277" width="313" height="35" rx="9" fill="#fffdf4"/>
+<path d="M151 273h90c-48 29-12 79-63 79H51c41-25 18-79 100-79Z" fill="#ffac91"/>
+<path d="M85 344c26-36 3-58 78-64h56" stroke-dasharray="5 6" stroke-width="2"/>
+<path d="M127 333c23-29 0-44 49-59" stroke="#da7457"/>
+<path d="M400 321l6-65h35l7 65Z" fill="#ffcd71"/><path d="M401 256h45m-51 66h58m-44-52 27 5m-28 4 29 6m-30 4 31 6m-32 5 33 6"/>
+</svg></div>
 <section><h2>ทำไมต้อง Fillshion</h2><div class="grid"><article><b aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M16 16L22 22M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10"/></svg></b>เพิ่มโอกาสให้ลูกค้าค้นพบ</article><article><b aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M12 6V12L16 14"/></svg></b>บริหารคิวงานได้เอง</article><article><b aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3H19V21H5ZM8 12L11 15L16 9"/></svg></b>เลือกรับงานที่ถนัด</article><article><b aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4H13L22 13L13 22L3 12ZM8 8H9"/></svg></b>เสนอราคาได้เอง</article><article><b aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10H19V21H5ZM8 10V7A4 4 0 1 1 16 7V10M12 14V17"/></svg></b>รักษาความเป็นส่วนตัว</article><article><b aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 22Q3 13 4 9A8 8 0 1 1 20 9Q21 13 12 22M15 9A3 3 0 1 1 9 9A3 3 0 1 1 15 9"/></svg></b>เพิ่มโอกาสรับงานจากทุกจังหวัด</article></div></section>
-<section><h2>สมัครแล้วจะได้รับงานอย่างไร</h2><p><strong>01</strong>　สร้างโปรไฟล์และแจ้งความถนัด</p><p><strong>02</strong>　ทีมงานตรวจสอบและอนุมัติข้อมูล</p><p><strong>03</strong>　ลูกค้าค้นพบผู้ผลิตที่ตรงกับความต้องการ</p><p><strong>04</strong>　ทีมงานประสานรายละเอียดให้ผู้ผลิตพิจารณารับงาน</p><strong>คุณมีสิทธิ์ปฏิเสธงานได้ทุกครั้ง นี่คือช่องทางรับงานผลิต ไม่ใช่การสมัครเป็นพนักงาน</strong></section>
-<article id="example"><small>ตัวอย่างโปรไฟล์ผู้ผลิต · ข้อมูลสมมติ</small><h2>F-DEMO · เขตบางแค กรุงเทพมหานคร</h2>งานถนัด เสื้อผ้าเด็กและเสื้อยืดผ้าฝ้าย<br>ประสบการณ์ 8 ปี · ทีม 4 คน<p>กำลังผลิต 40 ตัวต่อวัน · 800 ตัวต่อเดือน<br>ขั้นต่ำ 20 ตัวต่อแบบ · รับทำตัวอย่าง</p>รับจองคิวล่วงหน้า · ไม่เปิดเผยผลงานลูกค้า</article>
-<section><h2>พิสูจน์ฝีมือได้ โดยไม่ต้องเปิดเผยความลับของลูกค้า</h2>เราเข้าใจว่าผู้ผลิตหลายรายมีข้อตกลงรักษาความลับกับเจ้าของแบรนด์ คุณสามารถสร้างโปรไฟล์ได้โดยไม่จำเป็นต้องเปิดเผยภาพผลงานของลูกค้า</section>
+<section class="steps"><h2>จากโปรไฟล์ถึงการรับงาน</h2>
+<ol><li><b>1</b>สร้างโปรไฟล์ ระบุงานที่ถนัดและจำนวนที่รับได้</li><li><b>2</b>ทีมงานตรวจสอบและอนุมัติข้อมูล</li><li><b>3</b>ลูกค้าค้นหาผู้ผลิตที่ตรงกับงาน</li><li><b>4</b>ทีมงานส่งรายละเอียดให้คุณพิจารณา</li></ol>
+<p>คุณเลือกปฏิเสธงานได้ทุกครั้ง การสมัครนี้เป็นการรับงานผลิต ไม่ใช่การสมัครเป็นพนักงาน</p></section>
+<div class="pair"><article id="example"><small>ตัวอย่างโปรไฟล์ผู้ผลิต · ข้อมูลสมมติ</small><h2>F-DEMO · เขตบางแค กรุงเทพมหานคร</h2>งานถนัด เสื้อผ้าเด็กและเสื้อยืดผ้าฝ้าย<br>ประสบการณ์ 8 ปี · ทีม 4 คน<p>กำลังผลิต 40 ตัวต่อวัน · 800 ตัวต่อเดือน<br>ขั้นต่ำ 20 ตัวต่อแบบ · รับทำตัวอย่าง</p>รับจองคิวล่วงหน้า · ไม่เปิดเผยผลงานลูกค้า</article>
+<aside><h2>พิสูจน์ฝีมือได้ โดยไม่ต้องเปิดเผยความลับของลูกค้า</h2>เราเข้าใจว่าผู้ผลิตหลายรายมีข้อตกลงรักษาความลับกับเจ้าของแบรนด์ คุณสามารถสร้างโปรไฟล์ได้โดยไม่จำเป็นต้องเปิดเผยภาพผลงานของลูกค้า</aside></div>
 <section id="faq"><h2>คำถามที่พบบ่อย</h2><details name="faq"><summary>Fillshion คืออะไร</summary><p>แพลตฟอร์มค้นหาผู้ผลิตและจับคู่งานผลิตเสื้อผ้าทั่วไทย เราประสานงานระหว่างเจ้าของแบรนด์กับผู้ผลิต ไม่ใช่การรับสมัครพนักงาน</p></details><details name="faq"><summary>สมัครแล้วมีงานส่งให้ทันทีไหม</summary><p>ไม่มีการรับประกันงาน เมื่อมีความต้องการตรงกับความถนัดและคิวของคุณ ทีมงานจะติดต่อให้พิจารณา</p></details><details name="faq"><summary>มีจักรตัวเดียวสมัครได้ไหม</summary><p>ได้ ระบุงานที่ถนัดและจำนวนที่ทำได้จริง แม้ทำงานที่บ้านคนเดียว</p></details><details name="faq"><summary>ไม่มีภาพผลงานสมัครได้ไหม</summary><p>ได้ เลือก “ยังไม่มีภาพผลงาน” แล้วแจ้งวิธีที่สะดวกแสดงทักษะ</p></details><details name="faq"><summary>ติดข้อตกลงรักษาความลับสมัครได้ไหม</summary><p>ได้ เลือกไม่เปิดเผยผลงาน และใช้เศษผ้าทดลองเย็บหรือทำตัวอย่างใหม่แทน</p></details><details name="faq"><summary>ตอนนี้คิวเต็มสมัครได้ไหม</summary><p>ได้ เลือกคิวเต็ม หรือรับจองคิวล่วงหน้า แล้วแจ้งวันที่สะดวกหากทราบ</p></details><details name="faq"><summary>จำเป็นต้องรับทุกงานหรือไม่</summary><p>ไม่จำเป็น คุณตกลงราคาและปฏิเสธงานได้ทุกครั้ง</p></details><details name="faq"><summary>ลูกค้าจะเห็นเบอร์โทรและ LINE หรือไม่</summary><p>หน้าค้นหาไม่แสดงเบอร์โทรหรือ LINE ทีมงานเป็นผู้ประสานรายละเอียด</p></details><details name="faq"><summary>มีค่าใช้จ่ายอะไรบ้าง</summary><p>เปิดให้ผู้ผลิต 100 รายแรกสร้างโปรไฟล์ฟรี สอบถามทีมงานเรื่องค่าใช้จ่ายอื่นก่อนตกลงรับงาน</p></details></section><a class="btn" href="/apply.html">สร้างโปรไฟล์ผู้ผลิตฟรี</a></main><footer>{{brand}} · {{tagline}} <a href="/account.html">ติดตามเรื่องและข้อมูลส่วนบุคคล</a></footer></html>
