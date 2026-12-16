@@ -25,7 +25,7 @@
   const status = line(card)
   const buttons = []
   let busy = false
-  for (const [value, name] of [['open','เปิดรับงาน'],['advance','รับจองคิวล่วงหน้า'],['full','คิวเต็ม'],['stopped','หยุดรับงานชั่วคราว'],['limited','คิวใกล้เต็ม']]) {
+  for (const [value, name] of [['open','พร้อมรับงานทันที'],['limited','รับงานได้บางส่วน'],['advance','รับจองคิวล่วงหน้า'],['full','คิวเต็ม'],['stopped','หยุดรับงานชั่วคราว']]) {
    const button = btn(controls, name, async () => {
     if (busy || button.getAttribute('aria-pressed') === 'true') return
     busy = true
@@ -48,8 +48,8 @@
    if (!p) return
    const state = p.paused ? 'stopped' : p.queue_state
    card.dataset.state = state || 'unknown'
-   title.textContent = {advance:'รับจองคิวล่วงหน้า',full:'คิวเต็ม',stopped:'หยุดรับงานชั่วคราว',open:'พร้อมรับงาน',pause:'ยังไม่พร้อมรับงาน',limited:'พร้อมรับงาน · คิวใกล้เต็ม'}[state] || 'ยังไม่ระบุความพร้อม'
-   dot.textContent = ['full','stopped'].includes(state) ? '−' : state ? '✓' : '?'
+   title.textContent = {advance:'รับจองคิวล่วงหน้า',full:'คิวเต็ม',stopped:'หยุดรับงานชั่วคราว',open:'พร้อมรับงานทันที',limited:'รับงานได้บางส่วน'}[state] || 'ยังไม่ระบุความพร้อม'
+   dot.textContent = ['full','stopped'].includes(state) ? '−' : state === 'open' ? '✓' : state ? '…' : '?'
    for (const b of buttons) b.setAttribute('aria-pressed', b.className === state)
   }
  }

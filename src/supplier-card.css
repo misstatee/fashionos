@@ -3,37 +3,73 @@
 }
 #result:has(>.supplier-card)>h2{grid-column:1/-1}
 .area ul:has(.supplier-card){padding:10px}
-.md-list:has(.supplier-card){max-height:65vh}
-body .supplier-card,body .area li.supplier-card{
- box-sizing:border-box;min-width:0;width:100%;max-width:510px;margin:0 auto;padding:0 0 12px;
- display:flex;flex-direction:column;overflow:hidden;container-type:inline-size;
- border:1px solid #e6e2d9;border-radius:21px;background:#fffefb;color:#07543f;
- box-shadow:0 5px 20px #2546380b;text-align:left;font:400 14px/1.6 Prompt,system-ui,sans-serif;
- overflow-wrap:anywhere;letter-spacing:normal
+body .supplier-card,body .area li.supplier-card {
+ container: maker / inline-size;box-sizing:border-box;min-width:0;max-width:100%;margin:0;
+ padding:0;text-align:left;font:400 16px/1.55 Prompt,system-ui,sans-serif;
 }
-.supplier-card .sc-art{position:relative;background:linear-gradient(120deg,#f8f3e9,#fce5df);margin:0;padding:0}
-.sc-art>svg{display:block;width:100%;height:auto;max-height:178px}
-.sc-art>span{position:absolute;right:9px;bottom:8px;background:#fffcf6;color:#594d48;border-radius:20px;padding:2px 9px;font-size:12px}
-.supplier-card dl{margin:0 5% 4px}
-.supplier-card dl>div{display:grid;grid-template-columns:43% 1fr;gap:8px;align-items:center;padding:11px 0}
-.supplier-card dl>div+div{border-top:1px solid #eee8df}
-.supplier-card dt{display:flex;align-items:center;gap:7px;color:#536960;font-size:13px}
-.supplier-card dt svg{flex:none;width:17px;height:17px;fill:none;stroke:#ad536e;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
-.supplier-card dd{margin:0;text-align:right;font-weight:600;min-width:0}
-.supplier-card dl>div:first-child dd{font-size:18px}
-.supplier-card dd small,.supplier-card>small{display:block;color:#536960;font-size:13px;font-weight:400}
-.supplier-card [data-tone]::before{content:'';display:inline-block;width:9px;height:9px;background:var(--lamp,#8b9396);border-radius:50%;margin-right:8px;box-shadow:0 0 0 3px color-mix(in srgb,var(--lamp,#8b9396) 15%,transparent)}
-[data-tone=green]{--lamp:#159859}
-[data-tone=yellow]{--lamp:#efb508}
-[data-tone=red]{--lamp:#d34650}
-body .supplier-card>a,body .supplier-card>button,.supplier-card>small{margin:4px 5%;text-align:center}
-body .supplier-card>a,body .supplier-card>button{margin-top:auto;background:#07543f;color:white;border-radius:12px;padding:11px 6px;text-decoration:none;font:inherit}
+.md-list {container: map-list / inline-size}
+.maker-info {margin:0}
+.maker-info dd small,.supplier-card>small {display:block;font-size:14px;color:#526960;font-weight:400}
+.supplier-card>small {margin:4px 5% 10px;text-align:center}
+.maker-card {
+ background:white; color:#063b35; border:1px solid #dce6de;
+ border-radius:20px; overflow:hidden; box-shadow:0 4px 12px #42351a08;
+ font-size:16px; line-height:1.55; overflow-wrap:anywhere;
+}
+.maker-cover {position:relative;margin:0;background:#fff1df;display:grid;place-items:center}
+.maker-cover img {display:block;width:100%;height:auto;aspect-ratio:12/5;object-fit:cover}
+.maker-cover>svg{width:100%}
+.maker-cover figcaption {
+ position:absolute;left:10px;bottom:9px;padding:2px 9px;
+ color:#475c51;background:#fffffff2;font-size:12px;border-radius:20px;
+}
+.maker-info {padding:16px 19px 6px;min-width:0}
+.maker-title dd,.maker-info dt,.maker-info>div {
+ display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+}
+.maker-info .maker-title dt {color:#063b35;font-size:21px;font-weight:600;letter-spacing:.01em}
+.maker-info .maker-title dd {font-weight:400;font-size:14px;color:#285e51;gap:4px}
+.maker-info>.maker-title{padding:0 0 3px;gap:0 8px}
+.maker-info svg {
+ width:18px;height:18px;flex:none;stroke:#09715b;fill:none;
+ stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;
+}
+
+.maker-info>div {justify-content:space-between;gap:3px 10px;padding:11px 0}
+.maker-info>div:nth-child(n+3) {border-top:1px solid #e7eee9}
+.maker-info dt {color:#47645d;font-size:15px;flex-wrap:nowrap}
+.maker-info dd {margin:0 0 0 auto;text-align:right;font-weight:500}
+.maker-info .unspecified {font-size:15px;color:#63736f;font-weight:400}
+.queue-lamp {
+ --ink:#485661;--wash:#f1f3f4;--bulb:#87939b;
+ display:inline-flex;align-items:center;gap:9px;padding:5px 12px;
+ font-size:15px;font-weight:500;line-height:1.6;
+ border-radius:26px;background:var(--wash);color:var(--ink)
+}
+.queue-lamp[data-tone=green] {--ink:#076240;--wash:#e6f7eb;--bulb:#16b65a}
+.queue-lamp[data-tone=yellow] {--ink:#725000;--wash:#fff4cf;--bulb:#ffbc00}
+.queue-lamp[data-tone=red] {--ink:#98263a;--wash:#ffecef;--bulb:#ed3b4a}
+.queue-lamp:before {
+ content:"";width:11px;height:11px;flex:none;border-radius:50%;
+ background:radial-gradient(circle at 36% 26%,#fffa,transparent 35%),var(--bulb);
+ box-shadow:inset 0 -1px 2px #0002,0 0 0 3px color-mix(in srgb,var(--bulb) 18%,transparent)
+}
+@container maker (max-width:320px) {
+ .maker-info {padding:13px 13px 4px}
+ .maker-info dt {font-size:14px;gap:5px}
+ .maker-info dd,.maker-info .maker-title dd {font-size:14px}
+ .maker-info .maker-title dt {font-size:19px}
+ .maker-info svg {width:16px;height:16px}
+ .maker-info>div {gap:3px 6px}
+}
+@container map-list (min-width:620px) {
+ .md-list>.maker-card:only-child {display:grid;grid-template-columns:minmax(260px,42%) 1fr;align-items:stretch}
+ .md-list>.maker-card:only-child .maker-cover {grid-row:1/4}
+ .md-list>.maker-card:only-child .maker-cover img {position:absolute;height:100%;object-fit:contain}
+ .md-list>.maker-card:only-child .maker-info {padding:20px 26px 10px}
+}
+body .supplier-card>a,body .supplier-card>button{margin:4px 5%;text-align:center}
+body .supplier-card>a,body .supplier-card>button{display:block;background:#07543f;color:white;border-radius:12px;padding:11px 6px;text-decoration:none;font:inherit}
 body .supplier-card>a:hover,body .supplier-card>button:hover{background:#103f33}
 #example:has(.supplier-card){padding:14px}
 #example>small{display:block;text-align:center;margin-bottom:10px}
-@container(max-width:285px){
- .supplier-card dl{margin-inline:4%}
- .supplier-card dt{gap:4px;font-size:12px}
- .supplier-card dd{font-size:13px}
- .supplier-card dt svg{width:14px}
-}

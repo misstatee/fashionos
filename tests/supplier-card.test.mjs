@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {illustration} from '../src/atelier.js'
+import {illustration,coverSource} from '../src/atelier.js'
 import {maker} from '../src/makers.js'
 
 test('six garment drawings use static SVG only',()=>{
@@ -29,4 +29,10 @@ test('public card shows safe queue labels and ignores photo and contact fields',
   assert.equal(status.textContent,title)
   assert.doesNotMatch(JSON.stringify(card),/private|<img/)
  }
+})
+
+test('card covers resolve only to the six local workshop illustrations',()=>{
+ const kinds=['เสื้อผ้าผู้ใหญ่','เสื้อผ้าเด็ก','ชุดออกกำลังกาย','ชุดว่ายน้ำ','เสื้อผ้าสัตว์เลี้ยง','อื่นๆ']
+ assert.deepEqual(kinds.map(coverSource),['shirt-adult','kids','active','swim','pet','studio'].map(id=>'/workshop-card.svg#'+id))
+ assert.equal(coverSource('https://example.org/private.jpg'),coverSource('อื่นๆ'))
 })

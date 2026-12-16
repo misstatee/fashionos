@@ -1,26 +1,28 @@
 // Only static artwork enters the SVG template.
 const designs = [
- [/สัตว์|หมา|แมว/, 'เสื้อผ้าสัตว์เลี้ยง', '#ed9fae',
+ ['pet',/สัตว์|หมา|แมว/, 'เสื้อผ้าสัตว์เลี้ยง', '#ed9fae',
  'M-19 42H19L23 54 38 68 28 80 22 75V107Q0 123-22 107V75L-28 80-38 68-23 54Z',
  '<path d="M-22 54H22M-21 101Q0 115 21 101"/><g fill="#155546"><circle cx="-10" cy="79" r="3"/><circle cy="74" r="3"/><circle cx="10" cy="79" r="3"/><path d="M-8 89Q0 73 8 89Q11 95 0 93Q-11 95-8 89"/></g>'],
- [/ว่าย|swim/i,'ชุดว่ายน้ำ','#317e76',
+ ['swim',/ว่าย|swim/i,'ชุดว่ายน้ำ','#317e76',
  'M-20 40H-14Q0 88 14 40H20Q12 70 24 96Q10 98 5 119H-5Q-10 98-24 96Q-12 70-20 40Z',
  '<path fill="#ffc1bd" d="M-17 77L16 63 17 74-20 89Z"/><path stroke="#fff1d9" d="M-20 93L18 78"/>'],
- [/กีฬา|ออกกำลัง|sport/i,'ชุดกีฬา','#185946',
+ ['active',/กีฬา|ออกกำลัง|sport/i,'ชุดกีฬา','#185946',
  'M-13 38Q0 47 13 38L32 45 45 67 30 76 24 66V113H-24V66L-30 76-45 67-32 45Z',
  '<path stroke="#ffddd2" stroke-width="4" d="M-12 41L0 51 12 41M-29 47L-41 66M29 47L41 66M-6 68L-2 65V86M6 68L10 65V86"/><path stroke="#fff" d="M-23 107H23"/>'],
- [/เด็ก|baby|kid/i,'เสื้อผ้าเด็ก','#f5c581',
+ ['kids',/เด็ก|baby|kid/i,'เสื้อผ้าเด็ก','#f5c581',
  'M-13 40Q0 54 13 40L29 46 39 62 25 71 21 65 24 95Q11 97 8 113H-8Q-11 97-24 95L-21 65-25 71-39 62-29 46Z',
  '<path fill="#fff7e9" d="M-13 40Q0 54 13 40Q20 60 0 54Q-20 60-13 40Z"/><path fill="#dd7986" d="M0 86C-23 71-5 63 0 72C5 63 23 71 0 86Z"/><path d="M-23 90Q0 106 23 90"/>'],
- [/ผู้ใหญ่|เดรส|แฟชั่น|สตรี|บุรุษ/,'เสื้อผ้าผู้ใหญ่','#e99da9',
+ ['shirt-adult',/ผู้ใหญ่|เดรส|แฟชั่น|สตรี|บุรุษ/,'เสื้อผ้าผู้ใหญ่','#e99da9',
  'M-14 39Q0 58 14 39L28 45Q43 48 37 66L24 69 20 60 16 76 34 115Q0 125-34 115L-16 76-20 60-24 69-37 66Q-43 48-28 45Z',
  '<path fill="#fff0d9" d="M-17 71H17V77H-17Z"/><path d="M-10 79L-18 114M10 79L18 114M0 79V116M-31 110Q0 119 31 110" opacity=".5"/>'],
- [/.*/,'งานตัดเย็บทั่วไป','#fff7e7',
+ ['studio',/.*/,'งานตัดเย็บทั่วไป','#fff7e7',
  'M-13 38H13L32 46 42 106 29 109 22 66 24 114Q0 120-24 114L-22 66-29 109-42 106-32 46Z',
  '<path fill="#a0c4b4" d="M-13 38L0 51-12 60-18 41ZM13 38L0 51 12 60 18 41Z"/><path d="M0 51V117M7 65H19V78L13 81 7 78Z M-40 100L-30 102M40 100L30 102"/><path stroke-width="3" stroke-dasharray=".1 11" d="M4 60V112"/>']
 ]
+const designFor = kind => designs.find(([,pattern]) => pattern.test(kind))
+export const coverSource = kind => '/workshop-card.svg#'+designFor(kind)[0]
 export function illustration(kind) {
- const [,title,color,shape,trim]=designs.find(([pattern])=>pattern.test(kind))
+ const [,,title,color,shape,trim]=designFor(kind)
  return `<svg viewBox="0 0 320 138" role="img" aria-label="ภาพประกอบ ${title}" xmlns="http://www.w3.org/2000/svg">
  <circle cx="160" cy="79" r="61" fill="#fffaf2"/>
  <g stroke="#285448" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none">

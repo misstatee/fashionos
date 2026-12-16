@@ -7,7 +7,9 @@
 .home .hello{min-width:0;overflow-wrap:anywhere}
 .home .maker-title{letter-spacing:.04em;font-weight:500}
 .home .availability{--signal:#087343;--wash:#e4f5e9;display:flex;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:22px 24px;margin:12px 0 6px;background:var(--wash);border-radius:22px}
-.availability[data-state="pause"]{--signal:#b51e36;--wash:#ffeded}
+.availability:is([data-state="full"],[data-state="stopped"]){--signal:#b51e36;--wash:#ffeded}
+.availability:is([data-state="limited"],[data-state="advance"]){--signal:#805600;--wash:#fff4cf}
+.availability:is([data-state="limited"],[data-state="advance"]) .lamp{background:#ffbc00;color:#654600}
 .availability[data-state="unknown"]{--signal:#54645d;--wash:#f3f4ef}
 .shop-status,.shop-buttons{display:flex;align-items:center;gap:14px}
 .shop-status h2{color:var(--signal);font-size:clamp(19px,2vw,24px)}
@@ -15,9 +17,9 @@
 .shop-buttons{gap:6px;flex-wrap:wrap}
 .shop-buttons button{padding:9px 16px;border:1px solid transparent;background:white;font-size:15px;color:var(--g);gap:7px;border-radius:30px}
 .shop-buttons button:before{content:"";height:9px;width:9px;background:#087343;border-radius:50%}
-.shop-buttons .pause{color:#b51e36}
-.shop-buttons .pause:before{background:#c6263d}
-.shop-buttons .limited:before{background:#bb7211}
+.shop-buttons :is(.full,.stopped){color:#b51e36}
+.shop-buttons :is(.full,.stopped):before{background:#c6263d}
+.shop-buttons :is(.limited,.advance):before{background:#ffbc00}
 .shop-buttons button[aria-pressed=true]{background:var(--signal);color:white}
 .shop-buttons button[aria-pressed=true]:before{background:white}
 .shop-buttons button:hover{border-color:currentColor}
