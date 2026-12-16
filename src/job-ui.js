@@ -8,10 +8,38 @@ window.JobUI = (() => {
  const num = v => Number(v).toLocaleString('th-TH', {maximumFractionDigits: 2})
  const day = n => new Intl.DateTimeFormat('sv-SE', {timeZone: 'Asia/Bangkok'}).format(Date.now() + n * 864e5)
  const dl = (p, rows) => { const d = el(p, 'dl'); for (const [k, v] of rows) if (v) { el(d, 'dt', k); el(d, 'dd', v) } return d }
+ let lineBox
+ window.addEventListener('hashchange',()=>{lineBox?.remove();lineBox=null})
+ async function lineSettings(scope,token){
+  if(lineBox||!token)return
+  const box=lineBox=document.createElement('section')
+  box.style.cssText='padding:16px;margin:12px auto;max-width:960px;background:#edf7ef;border-radius:16px'
+  const refresh=async action=>{
+   try{
+    const s=await rpc('fillshion_line_link',{scope,token,action})
+    if(!s?.oa||box!==lineBox)return
+    box.replaceChildren()
+    document.getElementById('app').before(box)
+    el(box,'strong',s.linked?'เปิดแจ้งเตือน LINE แล้ว':scope==='brand'?'แจ้งเตือนข้อความของงานนี้ทาง LINE':'แจ้งเตือนสถานะโปรไฟล์ งานใหม่ และข้อความทาง LINE')
+    if(s.code){
+     el(box,'p','เพิ่มเพื่อนและส่งข้อความที่เตรียมไว้ให้ '+s.oa+' ภายใน 10 นาที ห้ามส่งต่อรหัส แล้วกลับมาเช็กสถานะที่นี่')
+     const a=el(box,'a','เปิด LINE เพื่อยืนยัน')
+     a.href='https://line.me/R/oaMessage/'+encodeURIComponent(s.oa)+'/?'+encodeURIComponent('Fillshion '+s.code)
+     a.target='_blank';a.rel='noopener noreferrer'
+    }else el(box,'p','ส่งเฉพาะประเภทการแจ้งเตือน ไม่ส่งเนื้อหาแชต ยกเลิกได้ทุกเมื่อ')
+    btn(box,s.code?'ตรวจสถานะ':s.linked?'ปิดแจ้งเตือน':'เชื่อม LINE',b=>{
+     b.disabled=true
+     refresh(s.code?'status':s.linked?'off':'pair')
+    })
+   }catch{if(box.isConnected)box.textContent='ตรวจสถานะ LINE ไม่ได้ กรุณาโหลดหน้าใหม่'}
+  }
+  await refresh('status')
+ }
  async function rpc(fn, data) {
   const r = await fetch('__SUPABASE_URL__/rest/v1/rpc/' + fn, {method: 'POST', cache: 'no-store', headers: {apikey: '__PUBLIC_KEY__', 'Content-Type': 'application/json'}, body: JSON.stringify(data)})
   const body = await r.json().catch(() => null)
   if (!r.ok) throw Object.assign(Error(body?.message || 'error'), {status: r.status})
+  if(data.op==='view' && (fn==='fillshion_maker_v1'||fn==='fillshion_job_v1'))lineSettings(fn==='fillshion_maker_v1'?'maker':'brand',data.token)
   return body
  }
  const explain = e => ({'maker unavailable': 'ช่างรายนี้ไม่ว่างสำหรับงานนี้แล้ว กรุณาเลือกรายอื่น', 'quote changed': 'ใบเสนอราคานี้เปลี่ยนไปแล้ว ดูใบล่าสุดก่อนตอบ', 'not allowed now': 'สถานะงานเปลี่ยนไปแล้ว โหลดหน้านี้ใหม่', busy: 'มีคนส่งงานเข้ามามาก กรุณาลองใหม่ในอีกสักครู่'})[e.message] || 'ทำรายการไม่สำเร็จ ตรวจข้อมูลและอินเทอร์เน็ตแล้วลองอีกครั้ง'
