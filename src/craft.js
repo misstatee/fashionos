@@ -32,3 +32,15 @@ for (const video of document.querySelectorAll('.craft-card video')) {
   },{threshold:[0,.45]}).observe(video)
   update()
 }
+
+// Small decorative clips beside each technique. The poster stays when motion is reduced.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  for (const video of document.querySelectorAll('.tech-media video')) {
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return video.pause()
+      if (!video.hasAttribute('src')) video.src = video.dataset.src
+      video.muted = true
+      video.play().catch(() => {})
+    },{threshold:.3}).observe(video)
+  }
+}
