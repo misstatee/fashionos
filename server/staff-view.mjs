@@ -83,7 +83,7 @@ async function show(ticket=null){
    'ประเภทคำขอ':r.kind,'แบบเสื้อผ้า / งาน':d.work,'ชนิดผ้า':d.fabric,'ไซส์':d.sizes,'จำนวน':d.quantity,
    'ทำตัวอย่างก่อนผลิต':d.sample,'งบต่อตัว / ชุด (บาท)':d.unit_budget,'งบรวม (บาท)':d.total_budget,
    'วันที่รับสินค้า':d.delivery,'พื้นที่ผลิต':d.area,'รายละเอียดเพิ่มเติม':d.notes,'โทรศัพท์':d.phone,
-   'LINE ID':d.line_id,'ช่องทางติดต่อเดิม':d.contact,'ยินยอมให้ใช้ข้อมูล':d.confirm?'ยินยอม':'—'
+   'LINE ID':d.line_id,'LINE หรือเบอร์ติดต่อ':d.contact,'ยินยอมให้ใช้ข้อมูล':d.confirm?'ยินยอม':'—'
  }:{'ประเภท':r.kind,'อำเภอ / เขต':r.district,'จังหวัด':r.province,'งานที่รับ':d.skill,'ขั้นต่ำ':d.moq,'ติดต่อ':d.contact}
  for(const [k,v] of Object.entries({'เลขรับเรื่อง':r.id,'วันที่ส่ง (เวลาไทย)':date(r),...fields})){
    if(v===undefined)continue

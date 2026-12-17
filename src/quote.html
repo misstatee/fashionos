@@ -1,0 +1,32 @@
+<!doctype html><html lang="th"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>สอบถามราคาช่าง | {{brand}}</title><meta name="description" content="สอบถามราคาผลิตเสื้อผ้ากับช่างและโรงงานทั่วไทย กรอกไม่กี่ช่อง ทีมงาน {{brand}} ติดต่อกลับ"><meta property="og:image" content="__SITE_URL__/workshop.webp"><style>*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#173f38;font:16px/1.6 system-ui}main{margin:auto;max-width:640px;padding:24px 16px}a{color:#086657;font-weight:bold}h1{margin:24px 0 0;font-size:30px}form,article{background:white;padding:22px;border-radius:22px;margin-top:20px}label{display:block;margin-bottom:16px;font-weight:600}input,select,textarea,button{display:block;width:100%;padding:12px;border:1px solid #b7ccc4;border-radius:10px;font:inherit;margin-top:5px;background:white;color:inherit}button{background:#075f50;color:white;font-weight:bold;cursor:pointer}small{display:block;color:#49655e}input[type=checkbox]{display:inline;width:20px;height:20px;vertical-align:middle}button:disabled{opacity:.5}img{max-width:100%}#msg{color:#993618}article{overflow-wrap:anywhere}</style><style>body{background:#faf9f5}header,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px max(5%,calc((100% - 1120px)/2));background:white}header img{width:150px;display:block}nav{display:flex;gap:18px;flex-wrap:wrap}a{text-decoration:none}a:hover{text-decoration:underline}main{max-width:790px;min-height:75vh}h1{line-height:1.3;margin:14px 0}small{font-size:15px;font-weight:400}.hero{display:grid;grid-template-columns:1.15fr 1fr;background:#e6f0e9;border-radius:24px;overflow:hidden}.hero section{padding:clamp(22px,4vw,58px)}.hero h1{font-size:clamp(30px,3.3vw,46px)}.hero img{width:100%;height:100%;object-fit:cover}.btn,.alt{display:inline-block;padding:13px 18px;border-radius:12px;background:#075f50;color:white;margin:6px 6px 0 0}.alt{background:white;color:#075f50}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px;margin:18px 0 32px}.grid a{background:white;border:1px solid #dee6de;border-radius:17px;padding:21px}.grid small{margin-top:7px}h2{margin-top:32px}form,article{border:1px solid #dee6de}output{font-weight:bold;display:block;padding:12px 0}footer{margin-top:30px}textarea{min-height:94px} @media(max-width:700px){.hero{display:block}.hero img{height:200px;display:block;object-position:center 30%}nav{font-size:14px;gap:12px}header img{width:120px}header{gap:8px}form{padding:16px}}@media print{header,footer,button,nav,.grid{display:none}textarea{height:160px}}</style><style>
+#brief{padding:clamp(16px,4vw,36px);box-shadow:0 8px 32px #173f3809}
+#brief fieldset{padding:0;border:0;min-width:0;margin:0 0 24px}
+#brief legend{font-size:1.22rem;font-weight:700;margin-bottom:18px;color:#075f50;padding:0}
+#brief span{font-size:14px;border-radius:20px;padding:6px 10px;background:#e7f3eb;vertical-align:middle;margin-right:6px}
+#brief .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+#brief input,#brief textarea,#brief select{font-weight:400;min-width:0;accent-color:#075f50}
+#brief input:focus,#brief textarea:focus,#brief select:focus{outline:2px solid #0c6754}
+#brief label{min-width:0}
+#brief input[type=date]{min-height:51px;appearance:none}
+#brief .uploads{background:#f5f9f6;padding:18px;border:1px dashed #739e8b;border-radius:16px;margin-bottom:18px}
+#brief small,.agree{font-weight:400}
+#designs{background:transparent;border:0;padding:0;margin:0 0 8px}
+#designs::file-selector-button{color:#075f50;border:1px solid #9abbb1;background:white;padding:9px 14px;border-radius:10px;margin-right:12px;cursor:pointer}
+#previews{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px}
+#previews img{display:block;width:100%;aspect-ratio:1;object-fit:cover;margin-top:14px;border-radius:10px}
+#previews button{background:#fff;border:1px solid #dacac8;color:#8c4030;padding:5px;font-size:14px}
+#uploadMsg,#msg{color:#9d391d;overflow-wrap:anywhere}
+@media(max-width:640px){#brief .pair{grid-template-columns:100%}#brief legend{font-size:1.1rem}#brief .uploads{padding:12px}}
+</style><header><a href="/"><img src="/fillshion-logo.svg" alt="{{brand}}"></a><nav><a href="/brand.html">เจ้าของแบรนด์</a><a href="/supplier.html">ช่างและโรงงาน</a><a href="/guide.html">คู่มือ</a></nav></header><main><a href="/">← หน้าแรก</a><h1 id="title">สอบถามราคาช่าง</h1><p>กรอก 4 ช่องหลัก ทีมงาน {{brand}} จะถามราคากับช่างแล้วติดต่อกลับ ยังไม่ต้องรู้งบหรือวันรับของ</p>
+<form id="brief">
+ <label>อยากผลิตอะไร<select name="category" required><option value="">เลือกประเภทเสื้อผ้า</option><!--catalogue:categories--></select></label>
+ <div class="pair"><label>จำนวนโดยประมาณ<select name="quantity" required><option value="">เลือกจำนวน</option><option>ไม่ถึง 10 ตัว</option><option>10–50 ตัว</option><option>51–100 ตัว</option><option>101–500 ตัว</option><option>มากกว่า 500 ตัว</option><option>ยังไม่แน่ใจ</option></select></label>
+ <label>จังหวัดของช่าง<select name="area" required><option>ทั่วประเทศไทย</option><!--catalogue:provinces--></select></label></div>
+ <label>LINE ID หรือเบอร์โทรศัพท์<input name="contact" required minlength="3" maxlength="80" autocapitalize="off" autocomplete="off" spellcheck="false" aria-describedby="contact-note"><small id="contact-note">ให้ทีมงานติดต่อกลับเท่านั้น ไม่แสดงต่อสาธารณะ</small></label>
+ <label>เล่าแบบที่อยากได้ (ไม่บังคับ)<textarea name="notes" rows="3" maxlength="600" placeholder="เช่น เดรสเด็กแขนกุด มีสม็อคช่วงอก หรือวางลิงก์รูป"></textarea></label>
+ <label class="agree"><input type="checkbox" name="confirm" required> ยินยอมให้ {{brand}} ใช้ข้อมูลนี้เพื่อติดต่อกลับและสอบถามราคากับผู้ผลิตตาม<a href="/privacy.html" target="_blank" rel="noopener">นโยบายความเป็นส่วนตัว</a></label>
+ <button id="send">ส่งคำขอ</button><div id="msg" role="status"></div>
+ <p><small>มีแบบและงบพร้อมแล้ว? <a href="/brand-post.html" id="full">ส่งโจทย์แบบละเอียดพร้อมแนบรูป</a></small></p>
+</form>
+<article hidden id="done" tabindex="-1"><h2>ได้รับคำขอแล้ว</h2><p role="status"></p><p>ทีมงานจะติดต่อกลับ{{response}} ระหว่างนี้เตรียมรูปแบบหรือตัวอย่างเสื้อไว้ได้เลย จะช่วยให้ช่างตีราคาได้แม่นขึ้น</p><p>เก็บเลขนี้ไว้สำหรับ<a href="/account.html">ติดตามเรื่อง</a></p></article>
+<script src="/quote.js"></script></main><footer>{{brand}} · {{tagline}} <a href="/account.html">ติดตามเรื่องและข้อมูลส่วนบุคคล</a></footer></html>

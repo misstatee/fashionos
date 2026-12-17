@@ -22,7 +22,7 @@ test('provinces show only real makers, with their skills and lowest minimum', ()
   [['นนทบุรี',2,['เสื้อผ้าเด็ก','แพตเทิร์น'],1],['ขอนแก่น',1,['อื่น ๆ'],null]])
  const url=new URL(askURL('ขอนแก่น'),'https://fillshion.vercel.app')
  assert.equal(url.searchParams.get('province'),'ขอนแก่น')
- assert.ok(url.searchParams.get('service').length<=60)
+ assert.equal(url.pathname,'/quote.html')
 })
 
 // Opt in after building. Use the same public RPCs as the browser, without fixtures.

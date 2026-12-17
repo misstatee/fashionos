@@ -76,4 +76,4 @@ export function provinceSummary(records) {
   return {...a, skills:named.length ? named : skills, min:Number.isFinite(a.min) ? a.min : null}
  }).sort((x,y)=>y.makers-x.makers || x.province.localeCompare(y.province,'th'))
 }
-export const askURL = province => '/brand-post.html?'+new URLSearchParams({province,service:'สอบถามราคาช่างใน'+province})
+export const askURL = province => '/quote.html?'+new URLSearchParams({province})
