@@ -111,17 +111,7 @@ nav.open{top:100%;box-shadow:0 8px 20px #113a3020;border-radius:0 0 0 12px}
 .techniques a:hover,.techniques a:focus-visible{border-color:#16705a;background:#fbfefb}
 .techniques a{justify-content:space-between;align-items:stretch;padding:14px 14px 14px 18px}
 .tech-media{position:relative;flex:0 0 clamp(88px,7.6vw,136px);min-height:118px;border-radius:12px;overflow:hidden;background:linear-gradient(150deg,#eaf5ea,#cbe2d3)}
-.techniques li:nth-child(3) .tech-media{background:linear-gradient(150deg,#fff3dd,#f3dfc0)}
-.tech-media video,.tech-media svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tech-media svg{inset:4% 0 auto;height:80%}
-.tech-media i{position:absolute;inset:auto 0 5px;text-align:center;font-style:normal;font-size:11px;line-height:1.4;color:#396156}
-.dtf-film{animation:dtf-film 4s ease-in-out infinite}.dtf-art{animation:dtf-art 4s ease-in-out infinite}
-.print-roll{animation:print-roll 3.2s linear infinite}.print-head{animation:print-head 1.6s ease-in-out infinite alternate}
-@keyframes dtf-film{0%,8%{transform:translateY(-46px);opacity:0}32%,58%{transform:none;opacity:1}84%,to{transform:translate(26px,-34px) rotate(16deg);opacity:0}}
-@keyframes dtf-art{0%,34%{opacity:0}46%,92%{opacity:1}to{opacity:0}}
-@keyframes print-roll{to{transform:translateY(32px)}}
-@keyframes print-head{to{transform:translateX(43px)}}
-@media(prefers-reduced-motion:reduce){.tech-media *{animation:none!important}.dtf-film{display:none}}
+.tech-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .techniques strong,.techniques small,.techniques em{display:block}
 .techniques strong{font-size:17px;font-weight:600;line-height:1.4}
 .techniques small{font-size:14px;line-height:1.65;color:#43655d;margin:4px 0 8px}
