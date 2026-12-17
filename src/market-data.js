@@ -59,3 +59,21 @@ export function matchingURL(f, maker) {
  if(note) query.set('service',note.slice(0,60))
  return '/brand-post.html?'+query
 }
+// One row per province that has approved makers. Nothing is shown for empty provinces.
+export function provinceSummary(records) {
+ const areas = new Map()
+ for (const m of publicCards(records)) {
+  if (!m.province) continue
+  const a = areas.get(m.province) || {province:m.province, makers:0, skills:new Map(), min:Infinity}
+  a.makers++
+  for (const s of m.skills) a.skills.set(s,(a.skills.get(s)||0)+1)
+  a.min = Math.min(a.min, m.moq || band[m.moq_band]?.[0] || Infinity)
+  areas.set(m.province,a)
+ }
+ return [...areas.values()].map(a => {
+  const skills = [...a.skills].sort((x,y)=>y[1]-x[1]).map(([s])=>s)
+  const named = skills.filter(s=>s!=='อื่น ๆ')
+  return {...a, skills:named.length ? named : skills, min:Number.isFinite(a.min) ? a.min : null}
+ }).sort((x,y)=>y.makers-x.makers || x.province.localeCompare(y.province,'th'))
+}
+export const askURL = province => '/brand-post.html?'+new URLSearchParams({province,service:'สอบถามราคาช่างใน'+province})

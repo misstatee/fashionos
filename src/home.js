@@ -1,5 +1,6 @@
 import {directory, matches, maker, el, num, label, readJSON, recruiting} from './makers.js'
 import {thaiMap} from './thai-map.js'
+import {provinceSummary, askURL} from './market-data.js'
 
 const $ = id => document.getElementById(id)
 const input = $('md-input'), list = $('md-options'), detail = $('md-detail'), play = $('md-play')
@@ -187,6 +188,36 @@ play.onclick = () => {
 reduced.onchange = () => { if (reduced.matches) stop() }
 detail.onfocusin = stop
 detail.onpointerdown = stop
+function provinces() {
+ const box = $('pv-list'), more = $('pv-more'), areas = provinceSummary(all || []), first = 6
+ box.replaceChildren()
+ areas.forEach((a,i) => {
+  const card = el(box,'li')
+  card.hidden = i >= first && more.dataset.open !== 'true'
+  const head = el(card,'div',null,'pv-head')
+  el(head,'h3',a.province)
+  el(head,'span',num(a.makers)+' ราย')
+  const tags = el(card,'ul',null,'pv-tags')
+  for (const s of a.skills.slice(0,4)) el(tags,'li',s)
+  if (a.skills.length > 4) el(tags,'li','+'+num(a.skills.length-4))
+  el(card,'p',a.min ? 'ขั้นต่ำเริ่มที่ '+num(a.min)+' ตัวต่อแบบ' : 'ยังไม่ระบุขั้นต่ำ สอบถามได้','pv-min')
+  const actions = el(card,'div',null,'pv-actions')
+  const ask = el(actions,'a','สอบถามราคา','pv-ask')
+  ask.href = askURL(a.province)
+  ask.setAttribute('aria-label','สอบถามราคาช่างใน'+a.province)
+  const view = el(actions,'a','ดูรายชื่อ →')
+  view.href = resultURL({province:a.province})
+  view.setAttribute('aria-label','ดูรายชื่อช่างใน'+a.province)
+ })
+ box.hidden = !areas.length
+ more.hidden = areas.length <= first || more.dataset.open === 'true'
+ more.textContent = 'ดูครบทั้ง '+num(areas.length)+' จังหวัด'
+}
+$('pv-more').onclick = () => {
+ $('pv-more').dataset.open = 'true'
+ provinces()
+ $('pv-list').children[6]?.querySelector('a')?.focus()
+}
 async function refresh() {
  if (loading || document.hidden) return
  loading = true
@@ -207,6 +238,7 @@ async function refresh() {
   const records = await directory()
   if (JSON.stringify(records) === JSON.stringify(all)) return
   all = records
+  provinces()
   const count = $('count'), featured = $('result')
   count.replaceChildren()
   el(count,'a',all.length ? num(all.length)+' ผู้ผลิตที่ผ่านการอนุมัติ' : 'ดูรายชื่อผู้ผลิต').href = '/directory.html'
@@ -217,6 +249,7 @@ async function refresh() {
   render()
  } catch {
   all = null
+  provinces()
   render()
   $('result').replaceChildren()
   $('count').replaceChildren()
