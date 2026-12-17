@@ -104,3 +104,14 @@ nav.open{top:100%;box-shadow:0 8px 20px #113a3020;border-radius:0 0 0 12px}
 .craft-card button{z-index:3;grid-area:1/1;align-self:end;justify-self:end;margin:0 6% 12px;color:white;background:#073c33ed;min-height:42px;min-width:48px;font-size:14px;border-radius:30px;padding:8px 14px}
 @media(max-width:960px){.craft-intro{grid-template-columns:1fr;gap:12px}.craft-card h3{font-size:13px}.craft{padding:20px 14px}}
 @media(max-width:760px){.craft ol{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:12px;scrollbar-color:#589080 #e1e9df}.craft-card{flex:0 0 min(78%,280px)}.craft-card h3{font-size:15px}.craft-label{font-size:15px}.craft-intro{padding:0 4px}.craft{border-radius:16px}}
+.techniques{margin-top:clamp(24px,2.6vw,40px)}
+.techniques h3{font-size:clamp(18px,1.5vw,24px);font-weight:600;margin:0 0 14px;color:#103e36}
+.craft .techniques ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.5vw,24px);list-style:none;margin:0;padding:0}
+.techniques a{display:flex;gap:16px;align-items:flex-start;height:100%;box-sizing:border-box;padding:18px;border-radius:16px;background:#fff;border:1px solid #d9e4da;color:#134f42;text-decoration:none}
+.techniques a:hover,.techniques a:focus-visible{border-color:#16705a;background:#fbfefb}
+.techniques svg{flex:0 0 60px;width:60px;height:60px}
+.techniques strong,.techniques small,.techniques em{display:block}
+.techniques strong{font-size:17px;font-weight:600;line-height:1.4}
+.techniques small{font-size:14px;line-height:1.65;color:#43655d;margin:4px 0 8px}
+.techniques em{font-style:normal;font-size:14px;font-weight:500;color:#146b53}
+@media(max-width:760px){.craft .techniques ul{grid-template-columns:1fr}.techniques a{padding:14px}}
