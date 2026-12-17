@@ -1,6 +1,7 @@
 import {directory, matches, maker, el, num, label, readJSON, recruiting} from './makers.js'
 import {thaiMap} from './thai-map.js'
 import {provinceSummary, askURL} from './market-data.js'
+import {provinceArt, animate, theme} from './province-art.js'
 
 const $ = id => document.getElementById(id)
 const input = $('md-input'), list = $('md-options'), detail = $('md-detail'), play = $('md-play')
@@ -8,6 +9,8 @@ const chips = [...document.querySelectorAll('[data-skill]')]
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const filters = {province:'', district:'', type:'', service:''}
 let all = null, active = '', districts, draw, timer, loading = false, playing = !reduced.matches
+let outlines = new Map()
+const syncArt = animate($('pv-list'),$('pv-motion'))
 let options = [], suggestions = [], index = -1, selectedText = '', available = []
 const resultURL = f => '/directory.html?' + new URLSearchParams(Object.entries(f).filter(([,v]) => v))
 const prefix = p => p === 'กรุงเทพมหานคร' ? 'เขต' : 'อำเภอ'
@@ -194,14 +197,15 @@ function provinces() {
  areas.forEach((a,i) => {
   const card = el(box,'li')
   card.hidden = i >= first && more.dataset.open !== 'true'
-  const head = el(card,'div',null,'pv-head')
+  if (outlines.has(a.province)) el(card,'div',null,'pv-art pv-look'+theme(i)).innerHTML = provinceArt(outlines.get(a.province),a.skills,i)
+  const body = el(card,'div',null,'pv-body'), head = el(body,'div',null,'pv-head')
   el(head,'h3',a.province)
   el(head,'span',num(a.makers)+' ราย')
-  const tags = el(card,'ul',null,'pv-tags')
+  const tags = el(body,'ul',null,'pv-tags')
   for (const s of a.skills.slice(0,4)) el(tags,'li',s)
   if (a.skills.length > 4) el(tags,'li','+'+num(a.skills.length-4))
-  el(card,'p',a.min ? 'ขั้นต่ำเริ่มที่ '+num(a.min)+' ตัวต่อแบบ' : 'ยังไม่ระบุขั้นต่ำ สอบถามได้','pv-min')
-  const actions = el(card,'div',null,'pv-actions')
+  el(body,'p',a.min ? 'ขั้นต่ำเริ่มที่ '+num(a.min)+' ตัวต่อแบบ' : 'ยังไม่ระบุขั้นต่ำ สอบถามได้','pv-min')
+  const actions = el(body,'div',null,'pv-actions')
   const ask = el(actions,'a','สอบถามราคา','pv-ask')
   ask.href = askURL(a.province)
   ask.setAttribute('aria-label','สอบถามราคาช่างใน'+a.province)
@@ -212,6 +216,7 @@ function provinces() {
  box.hidden = !areas.length
  more.hidden = areas.length <= first || more.dataset.open === 'true'
  more.textContent = 'ดูครบทั้ง '+num(areas.length)+' จังหวัด'
+ syncArt()
 }
 $('pv-more').onclick = () => {
  $('pv-more').dataset.open = 'true'
@@ -225,6 +230,7 @@ async function refresh() {
   if (!draw) {
    const [names, shapes] = await Promise.all([readJSON('/districts.json'),readJSON('/thailand.json')])
    districts = names
+   outlines = new Map(shapes.map(s=>[s.name,s.path]))
    draw = thaiMap(shapes,chooseArea,stop)
    options = [
     ...Object.keys(names).map(province=>({province,text:province})),

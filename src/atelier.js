@@ -21,6 +21,14 @@ const designs = [
 ]
 const designFor = kind => designs.find(([,pattern]) => pattern.test(kind))
 export const coverSource = kind => '/workshop-card.svg#'+designFor(kind)[0]
+const hanger = '<path d="M-6 17a6 6 0 1 1 9 5q-3 2-3 7" stroke-width="2.5"/><path fill="#daab76" d="M0 28L41 47Q45 52 37 52H-37Q-45 52-41 47ZM0 34L-28 47H28Z" fill-rule="evenodd"/>'
+const bolts = '<path d="M-6 17a6 6 0 1 1 9 5q-3 2-3 7" stroke-width="2.5"/><path fill="#daab76" d="M-34 30H34V36H-34Z"/><path fill="#f5c581" d="M-28 36H2V108Q-6 114-13 108T-28 108Z"/><path fill="#a0c4b4" d="M-4 36H28V94Q20 100 12 94T-4 94Z"/><path stroke="#fff7e7" stroke-width="2.4" stroke-dasharray=".1 9" d="M-20 46V100M-11 50V100"/><path stroke="#fff7e7" d="M4 40V90M12 40V88M20 40V90"/>'
+// Garment on a hanger, or hanging cloth for fabric work.
+export function garment(kind) {
+ if (kind === 'งานผ้า') return {key:'cloth', art:bolts}
+ const [key,,,color,shape,trim] = designFor(kind)
+ return {key, art:hanger+`<path d="${shape}" fill="${color}"/>${trim}`}
+}
 export function illustration(kind) {
  const [,,title,color,shape,trim]=designFor(kind)
  return `<svg viewBox="0 0 320 138" role="img" aria-label="ภาพประกอบ ${title}" xmlns="http://www.w3.org/2000/svg">
